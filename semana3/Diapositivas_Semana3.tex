@@ -1,0 +1,403 @@
+% ============================================================================
+%  La flecha roja: verificar con Isabelle y corregir
+%  Asesoría del proyecto final · Razonamiento Automático (prof. Fabián Serrano)
+%  UNAL Manizales · Semana 3 · 80 min virtual
+%  Mismo formato de las charlas: Beamer Boadilla 4:3, pdflatex (dos veces).
+%  Manual: Manual_Semana3.tex
+% ============================================================================
+\documentclass[10pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+\usepackage{alltt}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[circle]
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psCom}{RGB}{120,120,120}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\setbeamercolor{alerted text}{fg=resalte}
+
+\newcommand{\apuesta}[1]{%
+  \begin{center}\large\color{resalte}\textbf{#1}\end{center}}
+\newcommand{\clave}[1]{\textcolor{psKey}{#1}}
+\newcommand{\carlos}[1]{\textcolor{red}{[[ #1 ]]}}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% --- Isabelle en alltt (como lo muestra jEdit) ---
+\newcommand{\sImp}{\(\longrightarrow\)}
+\newcommand{\kw}[1]{\textcolor{psKey}{\textbf{#1}}}
+\newcommand{\str}[1]{\textcolor{psStr}{#1}}
+\newcommand{\R}[1]{{\setlength{\fboxsep}{1pt}%
+  \colorbox{resalte!12}{\ttfamily\bfseries\textcolor{resalte}{#1}}}}
+\newcommand{\nota}[1]{{\small\itshape\color{psCom} #1}}
+\newcommand{\cd}[1]{\texttt{#1}}
+% colores usados por los diagramas
+\colorlet{azul}{psKey}\colorlet{verde}{confiable}\colorlet{granate}{resalte}
+
+% --- Python y terminal en listings ---
+\lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{psCom}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!5}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.4em, belowskip=0.4em}
+
+\title[Semana 3: La flecha roja]{La flecha roja: verificar con Isabelle y corregir}
+\subtitle{Asesoría del proyecto final --- Semana 3}
+\author{Carlos Orrego}
+\institute[UNAL]{Razonamiento Automático --- Prof.\ Fabián Serrano \\ Universidad Nacional de Colombia --- Sede Manizales}
+\date{19 de noviembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Hoy, en una frase}
+  \vspace{1em}
+  \begin{block}{Al salir de esta clase\ldots}
+    \large
+    \ldots el asistente ya no entrega lo primero que escribe: se lo pasa a
+    Isabelle, lee el error, corrige, y siempre dice el veredicto.
+  \end{block}
+  \vspace{0.5em}
+  \nota{Es la configuración 3: el mismo modelo y la misma búsqueda de la
+  semana pasada, ahora con Isabelle adentro.}
+\end{frame}
+
+\begin{frame}{Recorrido}
+  \begin{center}
+  \begin{tabular}{@{}rl@{}}
+    \toprule
+    Minutos & Parte \\
+    \midrule
+    0--10  & 1. La tarea: ¿cuánto subió con la búsqueda? \\
+    10--20 & 2. La flecha roja: lo que el modelo nunca vio \\
+    20--40 & 3. Las piezas: revisar, corregir, repetir \\
+    40--65 & 4. Taller: un ejercicio paso a paso y la configuración 3 \\
+    65--75 & 5. La curva de intentos y lo que mide \\
+    75--80 & 6. Tarea \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Los cuatro jueves}
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Jueves & Nombre & Construimos \\
+    \midrule
+    1 & El hilo & el modelo y la línea base \\
+    2 & La biblioteca & buscar en los documentos y citar \\
+    \alert{3 (hoy)} & \alert{La flecha roja} & \alert{verificar con Isabelle y corregir} \\
+    4 & El espejo & evaluar, analizar errores, informe \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+% =====================================================================
+\section{La tarea}
+
+\begin{frame}{¿Cuánto subió con la búsqueda?}
+  \begin{itemize}
+    \item Configuración 2 sobre las 58, con el mismo modelo: ¿cuántas
+      \cd{aceptada} más que en la línea base?
+    \item ¿Alguna pregunta que salía sin búsqueda dejó de salir?
+    \item De las citas que revisaron a mano: ¿el fragmento decía lo que el
+      modelo afirmó?
+  \end{itemize}
+  \vspace{0.6em}
+  \nota{En el ensayo (\cd{llama3.2:3b}, 20 preguntas): 3 aceptadas sin
+  búsqueda y 9 con búsqueda. Las 11 que faltan son el tema de hoy.}
+\end{frame}
+
+% =====================================================================
+\section{La flecha roja}
+
+\begin{frame}[fragile]{Ustedes corrigen porque ven el error}
+  \begin{itemize}
+    \item En jEdit escriben un paso, aparece el subrayado rojo, leen el
+      mensaje y corrigen. Así aprendieron Isabelle.
+    \item El modelo de las semanas 1 y 2 escribe a ciegas: responde una vez
+      y nunca se entera de si acertó.
+  \end{itemize}
+\begin{lstlisting}
+Undefined fact: "assumption"          (ejercicio 5, configuracion 2)
+At command "by"
+
+Undefined fact: "2"                   (ejercicio 16, configuracion 2)
+At command "using"
+\end{lstlisting}
+  \nota{Dos rechazos reales del ensayo. En el primero el modelo usó
+  \cd{assumption} como si fuera un hecho; en el segundo citó una hipótesis
+  que no existe. Los dos mensajes dicen qué arreglar.}
+\end{frame}
+
+\begin{frame}{La configuración 3}
+  \begin{center}
+  \begin{tikzpicture}[
+      caja/.style={draw=azul, fill=azul!6, rounded corners=2pt,
+                   minimum height=2.3em, align=center, font=\small, text width=1.62cm},
+      juez/.style={caja, draw=granate, fill=granate!8},
+      flecha/.style={-{Stealth[length=2.2mm]}, thick, azul!80},
+      roja/.style={-{Stealth[length=2.2mm]}, very thick, granate},
+      node distance=0.42cm]
+    \node[caja] (p) {Pregunta};
+    \node[caja, right=of p] (b) {Buscar\\{\scriptsize 3 pasajes}};
+    \node[caja, right=of b] (m) {Modelo\\{\scriptsize el mismo}};
+    \node[juez, right=of m] (i) {Isabelle\\{\scriptsize decide}};
+    \node[caja, right=of i, draw=verde, fill=verde!8] (s) {Veredicto\\{\scriptsize siempre}};
+    \draw[flecha] (p) -- (b); \draw[flecha] (b) -- (m);
+    \draw[flecha] (m) -- (i); \draw[flecha] (i) -- (s);
+    \draw[roja] (i.south) -- ++(0,-0.8) -| node[pos=0.25, below, font=\scriptsize, text=granate]
+      {el error, hasta 5 veces} (m.south);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Es el requisito R3 del enunciado: proponer, verificar, devolver
+      el error, reintentar hasta un máximo.
+    \item Lo único nuevo respecto a la configuración 2 es la flecha roja.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Las piezas}
+
+\begin{frame}[fragile]{Pieza 1: revisar con la regla del profesor}
+\begin{lstlisting}[language=Python]
+from evaluar import evaluar_una          # Recursos/evaluar.py
+
+def revisar(p, prueba):
+    return evaluar_una(p, prueba, TIEMPO)
+\end{lstlisting}
+  \begin{center}\small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Resultado & Qué se le dice al modelo \\
+    \midrule
+    \cd{aceptada} & nada: se termina \\
+    \cd{estilo} & Isabelle acepta, pero usaste \cd{auto} \\
+    \cd{rechazada} & el mensaje de Isabelle \\
+    \cd{trampa} & no repitas el enunciado ni agregues lemas \\
+    \cd{sin respuesta} & debe empezar con \cd{proof}, \cd{by}, \cd{using}\ldots \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \nota{El asistente se revisa con la misma función que lo califica.}
+\end{frame}
+
+\begin{frame}[fragile]{Pieza 2: traducir el error}
+  Isabelle cuenta las líneas de la teoría completa. El modelo solo escribió
+  la demostración.
+\begin{lstlisting}
+Lo que dice Isabelle:
+  Failed to apply initial proof method (linea 36):
+  using this:  p   p --> q
+  goal (1 subgoal):  1. q
+
+Lo que recibe el modelo:
+  Isabelle rechazo tu demostracion. Este es su mensaje:
+  Failed to apply initial proof method (linea 2 de tu
+  demostracion: show "q" using 2 1 by (rule mp)):
+  using this:  p   p --> q
+  goal (1 subgoal):  1. q
+  Corrige ese error y responde con la demostracion completa.
+\end{lstlisting}
+  \nota{La función es \cd{correccion} en \cd{revisar.py}. El error se corta
+  en 700 caracteres.}
+\end{frame}
+
+\begin{frame}[fragile]{Pieza 3: el bucle}
+\begin{lstlisting}[language=Python]
+for n in range(1, max_intentos + 1):
+    crudo  = preguntar(msgs)
+    prueba = extraer_prueba(crudo)
+    if prueba in vistas:                 # la misma de antes
+        v, aviso = vistas[prueba], "Cambia de estrategia..."
+    else:
+        v     = revisar(p, prueba)       # <- aqui decide Isabelle
+        aviso = correccion(p, prueba, v)
+        vistas[prueba] = v
+    intentos.append(...)                 # R5: todo queda registrado
+    if v["resultado"] == "aceptada":
+        break
+    msgs = base + [{"role": "assistant", "content": prueba},
+                   {"role": "user",      "content": aviso}]
+\end{lstlisting}
+  \nota{Versión resumida de \cd{demostrar.py}.}
+\end{frame}
+
+\begin{frame}{Tres decisiones del bucle}
+  \begin{enumerate}
+    \item \textbf{Memoria corta.} Al modelo le llegan la pregunta original,
+      su último intento y la corrección. Un modelo de 3B se pierde si le
+      llegan los cinco intentos.
+    \item \textbf{Una demostración repetida no va a Isabelle.} Ya se sabe
+      el veredicto. Se le pide que cambie de estrategia.
+    \item \textbf{Se guarda el mejor intento.} \cd{aceptada} vale más que
+      \cd{estilo}, y \cd{estilo} más que \cd{rechazada}. El último no
+      siempre es el mejor.
+  \end{enumerate}
+  \vspace{0.5em}
+  \nota{Las tres se pueden cambiar. Si las cambian, digan en el informe
+  cuál cambiaron y qué pasó.}
+\end{frame}
+
+\begin{frame}[fragile]{La regla que no se negocia}
+\begin{lstlisting}
+VERIFICADA por Isabelle (intento 3 de 3):
+  proof - ...
+
+VERIFICADA por Isabelle, pero NO respeta el estilo pedido (usa auto):
+  using assms by auto
+
+NO VERIFICADA. Despues de 5 intentos no tengo una demostracion que
+Isabelle acepte. Mi ultimo intento, que es INCORRECTO:
+  ...
+\end{lstlisting}
+  \begin{itemize}
+    \item El veredicto se muestra siempre.
+    \item Nada se presenta como correcto si Isabelle no lo aceptó.
+    \item Un asistente que resuelve el 30\,\% y dice la verdad sobre el otro
+      70\,\% cumple R3. Uno que resuelve el 60\,\% y calla, no.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Taller}
+
+\begin{frame}[fragile]{Paso 1: un ejercicio, intento por intento}
+\begin{lstlisting}[language=bash]
+cd repo_proyecto_final
+git pull
+cd semana3/taller
+python3 demostrar.py 5
+\end{lstlisting}
+  \begin{itemize}
+    \item Necesita \cd{ollama serve}, la variable \cd{ISABELLE} y el
+      \cd{indice.json} de la semana 2.
+    \item Muestra cada intento, su resultado y el mensaje de Isabelle.
+    \item Prueben con otros números. Busquen uno que salga al segundo o al
+      tercer intento y lean qué cambió el modelo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Paso 2: correr y calificar}
+\begin{lstlisting}[language=bash]
+python3 config3.py 3
+python3 config3.py
+python3 ../../Recursos/evaluar.py ../../Recursos/benchmark_R1.json \
+        respuestas_config3.json --paralelo 4 --informe informe_c3.json
+\end{lstlisting}
+\begin{lstlisting}
+[1/3] R1/ejercicio_1     aceptada   ACE
+[2/3] R1/ejercicio_2     aceptada   REC REC ACE
+[3/3] R1/ejercicio_3     rechazada  REC REC REC REC REC
+\end{lstlisting}
+  \nota{Cada línea es el camino de una pregunta. Cada verificación tarda de
+  4 a 9 segundos: las 58 pueden pasar de 20 minutos. Déjenla corriendo.}
+\end{frame}
+
+\begin{frame}{Lo que pasó en el ensayo: \texttt{llama3.2:3b}, 20 preguntas}
+  \begin{center}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Configuración & Aceptadas de 20 \\
+    \midrule
+    1. El modelo solo & 3 \\
+    2. Con búsqueda & 9 \\
+    3. Con búsqueda, Isabelle y hasta 5 intentos & \alert{7} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Las 7 salieron al \alert{primer} intento. En las otras 13 hubo 52
+      reintentos y ninguno fue aceptado.
+    \item El modelo sí cambia la demostración: 4 o 5 distintas por pregunta.
+      Cambia, pero no llega.
+    \item De 9 a 7 sin tocar nada del primer intento: los ejercicios 10 y 11
+      salieron la semana pasada y hoy no. Eso es lo que varía una corrida.
+  \end{itemize}
+  \nota{Con este modelo y estas preguntas, la flecha roja no aportó. Es un
+  resultado, y hay que reportarlo así.}
+\end{frame}
+
+
+\begin{frame}{Qué mide la curva y qué no}
+  \begin{itemize}
+    \item Con un intento, la configuración 3 es la 2 con Isabelle mirando.
+      La diferencia entre un intento y cinco es lo que aporta la flecha
+      roja.
+    \item Cinco intentos también son cinco oportunidades de acertar por
+      azar. Para separar las dos cosas: reintenten \alert{sin} darle el
+      error al modelo y comparen.
+    \item En R1 las soluciones están en el corpus. La curva aquí mide sobre
+      todo si el modelo copia bien con ayuda. El benchmark privado mide lo
+      demás.
+    \item Una corrida no basta: la misma pregunta puede cambiar de
+      resultado entre dos corridas.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{R5: lo que queda en el registro}
+\begin{lstlisting}
+registros/config3.jsonl      una linea por pregunta:
+   pasajes     los 3 fragmentos recuperados y su puntaje
+   prompt      lo que se le pidio al modelo
+   intentos    cada respuesta cruda, la prueba extraida,
+               el resultado y el mensaje de Isabelle
+veredictos_config3.json      resultado, verificada, numero de intentos
+respuestas_config3.json      lo que califica evaluar.py
+\end{lstlisting}
+  \nota{Sin registros no se califica. Y sin registros no hay análisis de
+  errores el jueves 4.}
+\end{frame}
+
+% =====================================================================
+\section{Tarea}
+
+\begin{frame}{Tarea para el jueves 4}
+  \begin{enumerate}
+    \item Configuración 3 sobre las 58, mismo modelo, calificada con
+      \cd{evaluar.py}.
+    \item La tabla de las tres configuraciones: aceptadas, estilo,
+      rechazadas, trampa.
+    \item La curva: aceptadas con 1, 2, 3, 4 y 5 intentos.
+    \item Lean diez registros de preguntas que fallaron los cinco
+      intentos. ¿El modelo entendió el error o repitió lo mismo?
+    \item El control: cinco intentos sin devolver el error. ¿Cuánto de la
+      mejora es la corrección y cuánto es insistir?
+    \item Formalización: su benchmark propio construido con
+      \cd{construir\_benchmark.py} y corrido en las tres configuraciones.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{El jueves 4: el espejo}
+  \vspace{1em}
+  \centering
+  \Large
+  Hoy el asistente aprendió a leer el error.\\[0.5em]
+  El jueves nos toca a nosotros:\\
+  leer \alert{sus} errores y escribir el informe.
+\end{frame}
+
+\end{document}

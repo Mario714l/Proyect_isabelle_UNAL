@@ -23,13 +23,15 @@ Si ya lo habían clonado: `git pull`.
 
 **Semana 2:** `cd semana2/taller && python3 indexar.py && python3 medir_recuperacion.py`, luego `python3 config2.py 3`. El corpus del curso está en [`ConjuntoDatos/`](ConjuntoDatos), con autorización del profesor Fabián.
 
+**Semana 3:** `cd semana3/taller && python3 paso1_verificar.py`, después `python3 demostrar.py 5` (un ejercicio, intento por intento), luego `python3 config3.py 3`. Necesita la variable `ISABELLE` y el `indice.json` de la semana 2.
+
 ## Materiales semana a semana
 
 | Jueves | Tema | Manual | Diapositivas | Código |
 |---|---|---|---|---|
 | 1 · 5 nov | **El hilo:** el modelo y la línea base (configuración 1) | [Manual (PDF)](semana1/Manual_Semana1.pdf) | [Diapositivas (PDF)](semana1/Diapositivas_Semana1.pdf) | [`semana1/taller/`](semana1/taller) |
 | 2 · 12 nov | **La biblioteca:** buscar en los documentos y citar (configuración 2) | [Manual (PDF)](semana2/Manual_Semana2.pdf) | [Diapositivas (PDF)](semana2/Diapositivas_Semana2.pdf) | [`semana2/taller/`](semana2/taller) |
-| 3 | **La flecha roja:** verificar con Isabelle y corregir (configuración 3) | — | — | — |
+| 3 · 19 nov | **La flecha roja:** verificar con Isabelle y corregir (configuración 3) | [Manual (PDF)](semana3/Manual_Semana3.pdf) | [Diapositivas (PDF)](semana3/Diapositivas_Semana3.pdf) | [`semana3/taller/`](semana3/taller) |
 | 4 | **El espejo:** evaluar, analizar errores, informe | — | — | — |
 
 Los materiales de cada jueves se publican ese día.
@@ -63,5 +65,7 @@ ProyectoFinal.pdf   Enunciado del proyecto (prof. Fabián Serrano)
 Recursos/           Kit del profesor: verificador, evaluador, benchmark público
 semana1/            Manual, diapositivas y taller de la configuración 1
   taller/           modelo.py, utilidades.py, prompt.py, config1.py, paso1c.py
-semana2/ …          Se agregan cada jueves
+semana2/            Corpus, índice BM25, configuración 2 y preguntas con citas
+semana3/            Verificación con Isabelle y corrección: configuración 3
+  taller/           revisar.py, demostrar.py, config3.py y los pasos 1 a 3
 ```

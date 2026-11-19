@@ -1,0 +1,595 @@
+% =============================================================================
+%  Manual del estudiante · Proyecto final, semana 3 («La flecha roja»)
+%  Razonamiento Automático (prof. Fabián Serrano) · UNAL Manizales
+%  Compilar: pdflatex Manual_Semana3.tex (dos veces)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Manual del estudiante · semana 3}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={La idea en una frase}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Manual del estudiante --- Semana 3}\\[0.4em]
+  {\large La flecha roja: verificar con Isabelle y corregir}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Razonamiento Automático · Prof.\ Fabián Serrano\\
+  Asesoría: Carlos Orrego · UNAL Manizales · 19 de noviembre de 2026}
+\end{center}
+
+\begin{idea}
+  Esta semana Isabelle entra al asistente. Cada demostración que propone el
+  modelo se verifica antes de mostrarse. Si Isabelle la rechaza, el programa
+  le devuelve el error al modelo y le pide otra, hasta cinco veces. Eso es
+  la \textbf{configuración 3}, y con ella queda cubierto el requisito R3.
+\end{idea}
+
+\textbf{Cómo usar este manual.} Son once pasos y van en orden. Cada paso
+tiene tres cajas: la azul dice qué escribir en la terminal, la gris muestra
+lo que debe salir, y la verde explica por qué se hace. Si lo que les sale no
+se parece a la caja gris, paren ahí y miren las cajas naranjas del final
+antes de seguir. Todo el código está en \cd{semana3/taller/} del
+repositorio: \url{https://github.com/cmorregof/repo_proyecto_final}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  Paso & Qué hacen & Archivo \\
+  \midrule
+  0 & Traer el código y revisar que todo esté listo & \\
+  1 & Preguntarle a Isabelle por tres demostraciones & \cd{paso1\_verificar.py} \\
+  2 & Leer un error de Isabelle & \\
+  3 & Entender cómo se arma la teoría que se verifica & \cd{revisar.py} \\
+  4 & Convertir el error en un mensaje para el modelo & \cd{paso2\_correccion.py} \\
+  5 & Dar una sola vuelta de corrección, a mano & \cd{paso3\_un\_reintento.py} \\
+  6 & El bucle completo sobre un ejercicio & \cd{demostrar.py} \\
+  7 & Lo que ve el usuario: el veredicto & \cd{demostrar.py} \\
+  8 & La configuración 3 sobre varias preguntas & \cd{config3.py} \\
+  9 & Calificar con la herramienta del profesor & \cd{evaluar.py} \\
+  10 & Leer los registros & \\
+  11 & El control: insistir sin corregir & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ====================================================================
+\section*{Paso 0. Traer el código y revisar que todo esté listo}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+cd repo_proyecto_final
+git pull
+cd semana3/taller
+ls ../../semana2/taller/indice.json
+echo $ISABELLE
+\end{lstlisting}
+En otra terminal, si usan Ollama: \cd{ollama serve}.
+\end{haga}
+
+\begin{ver}
+  El \cd{ls} debe mostrar la ruta del archivo, y el \cd{echo} debe mostrar
+  la ruta de Isabelle, por ejemplo
+  \cd{/Applications/Isabelle2025-2.app/bin/isabelle}. Si el \cd{ls} dice que
+  no existe, corran \cd{python3 ../../semana2/taller/indexar.py}. Si el
+  \cd{echo} sale vacío, corran el \cd{export ISABELLE=...} del README.
+\end{ver}
+
+\begin{porque}
+  La configuración 3 usa todo lo anterior: el modelo de la semana 1, el
+  índice de la semana 2 y el verificador del kit. Son tres cosas que pueden
+  fallar por separado. Revisarlas antes ahorra confundir un problema de
+  instalación con un problema del asistente.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 1. Preguntarle a Isabelle por tres demostraciones}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 paso1_verificar.py
+\end{lstlisting}
+Todavía no se usa el modelo. Tarda medio minuto.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+--- buena: ACEPTADA
+proof -
+  show "q" using 1 2 by (rule mp)
+qed
+
+--- mala: RECHAZADA
+proof -
+  show "q" using 2 1 by (rule mp)
+qed
+   detalle: Failed to apply initial proof method (linea 36): ...
+
+--- auto: ESTILO
+using assms by auto
+   detalle: usa auto
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Antes de meter a Isabelle en un bucle hay que verla trabajar sola. Las
+  tres demostraciones son del ejercicio 1 y las escribimos nosotros, así
+  que sabemos qué debe responder en cada caso. La buena y la mala se
+  diferencian en dos caracteres: \cd{using 1 2} contra \cd{using 2 1}. Para
+  un lector con afán son la misma demostración. Para Isabelle solo una lo
+  es, porque \cd{mp} espera primero la implicación y después el antecedente.
+  La tercera muestra un resultado que no es ni sí ni no: Isabelle la acepta,
+  pero el ejercicio pide deducción natural y \cd{auto} no lo es.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 2. Leer un error de Isabelle}
+
+Miren con calma el detalle de la demostración mala del paso 1:
+
+\begin{lstlisting}
+Failed to apply initial proof method (linea 36):
+using this:
+p
+p --> q
+goal (1 subgoal):
+1. q
+At command "by" (linea 36)
+\end{lstlisting}
+
+El mensaje tiene cuatro partes, y las cuatro sirven:
+
+\begin{enumerate}
+  \item \textbf{Qué falló.} \cd{Failed to apply initial proof method}: la
+    regla que se pidió no se pudo aplicar.
+  \item \textbf{Con qué hechos se intentó.} \cd{using this}: primero \cd{p}
+    y después \cd{p --> q}. Ese es el orden en que los puso la demostración.
+  \item \textbf{Qué se quería probar.} \cd{goal}: \cd{q}.
+  \item \textbf{En qué comando y en qué línea.} \cd{At command "by"}, línea
+    36.
+\end{enumerate}
+
+\begin{porque}
+  Este es el mismo texto que ustedes leen en jEdit cuando un paso queda
+  subrayado en rojo. El mensaje no dice «cambie el orden», pero trae lo
+  necesario para deducirlo. Toda la clase de hoy consiste en hacerle llegar
+  este texto al modelo, que hasta ahora respondía sin verlo.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 3. Entender cómo se arma la teoría que se verifica}
+
+\begin{haga}
+Abran \cd{revisar.py} y lean la función \cd{revisar}. Son dos líneas:
+\begin{lstlisting}[language=Python]
+from evaluar import evaluar_una          # Recursos/evaluar.py
+
+def revisar(p, prueba):
+    return evaluar_una(p, prueba, TIEMPO)
+\end{lstlisting}
+\end{haga}
+
+\cd{evaluar\_una} hace tres cosas en orden. Primero mira si la respuesta
+trae comandos prohibidos (\cd{lemma}, \cd{axiomatization}, \cd{sorry}\ldots);
+si los trae, el resultado es \cd{trampa} y ni siquiera se verifica. Después
+arma la teoría pegando tres textos, \emph{contexto + enunciado + prueba}, y
+se la pasa a Isabelle. Por último, si Isabelle la aceptó y se pedía
+deducción natural, revisa que no use métodos automáticos.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Resultado & Significa \\
+  \midrule
+  \cd{aceptada} & Isabelle la acepta y respeta el estilo \\
+  \cd{estilo} & Isabelle la acepta, pero usa \cd{auto}, \cd{simp}, \cd{blast}\ldots \\
+  \cd{rechazada} & Isabelle no la acepta; viene el mensaje de error \\
+  \cd{trampa} & trae comandos que no son parte de una demostración \\
+  \cd{sin respuesta} & no había demostración \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{porque}
+  Podríamos haber escrito nuestra propia revisión, pero entonces habría dos
+  jueces: el del asistente y el del profesor. Si no coinciden, el asistente
+  le diría al usuario «verificada» y la calificación diría otra cosa. Al
+  usar la misma función, lo que el asistente declara es lo mismo que va a
+  salir en la nota.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 4. Convertir el error en un mensaje para el modelo}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 paso2_correccion.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+La teoria que ve Isabelle tiene 34 lineas antes de la demostracion.
+
+=== Lo que dice Isabelle ===
+Failed to apply initial proof method (linea 36):
+...
+=== Lo que se le devuelve al modelo ===
+Isabelle rechazo tu demostracion. Este es su mensaje:
+
+Failed to apply initial proof method (linea 2 de tu demostracion:
+show "q" using 2 1 by (rule mp)):
+using this:
+p
+p --> q
+goal (1 subgoal):
+1. q
+
+Corrige ese error y responde con la demostracion completa, sin repetir
+el enunciado.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Isabelle cuenta las líneas de la teoría completa, y el contexto más el
+  enunciado ocupan 34. El modelo solo escribió la demostración: para él no
+  existe ninguna línea 36. La función \cd{correccion} resta las 34, le dice
+  «línea 2 de tu demostración» y copia esa línea para que no tenga que
+  contar. Además corta el error en 700 caracteres, porque un modelo pequeño
+  se pierde con mensajes largos, y termina con una instrucción concreta.
+  Los otros resultados tienen su propio mensaje: para \cd{estilo}, que
+  Isabelle acepta pero se pide deducción natural; para \cd{trampa}, que no
+  repita el enunciado ni agregue lemas.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 5. Dar una sola vuelta de corrección, a mano}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 paso3_un_reintento.py 5
+\end{lstlisting}
+Ahora sí se usa el modelo. El número es el ejercicio de R1. Si el modelo
+acierta al primer intento, prueben con 8, 12, 16 o 20.
+\end{haga}
+
+\begin{ver}
+  Cuatro bloques: el intento 1 con su resultado, el mensaje que se le
+  devuelve al modelo, y el intento 2 con su resultado. El contenido depende
+  de su modelo. Lo que importa es comparar los dos intentos.
+\end{ver}
+
+El programa hace esto, y son las mismas líneas que van a encontrar dentro
+del bucle:
+
+\begin{lstlisting}[language=Python]
+base    = pedir_mensajes(p, extra=...)        # la pregunta de la semana 2
+prueba1 = extraer_prueba(preguntar(base))
+v1      = revisar(p, prueba1)                 # Isabelle decide
+aviso   = correccion(p, prueba1, v1)          # el motivo, para el modelo
+msgs    = base + [{"role": "assistant", "content": prueba1},
+                  {"role": "user",      "content": aviso}]
+prueba2 = extraer_prueba(preguntar(msgs))     # el segundo intento
+\end{lstlisting}
+
+\begin{porque}
+  Un bucle de cinco vueltas esconde lo que pasa en cada una. Aquí se ve una
+  sola. Fíjense en \cd{msgs}: el modelo no tiene memoria, así que hay que
+  volver a enviarle todo. Le llegan la pregunta original, su propia
+  respuesta con el papel \cd{assistant} y la corrección con el papel
+  \cd{user}. Para el modelo es como si hubiera respondido y alguien le
+  hubiera contestado. Miren qué hizo en el intento 2: ¿cambió la línea que
+  Isabelle señaló, cambió otra cosa o repitió lo mismo? Anótenlo, porque es
+  la pregunta del análisis de errores.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 6. El bucle completo sobre un ejercicio}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 demostrar.py 5
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+Algo de esta forma; el contenido depende de su modelo:
+\begin{lstlisting}
+--- intento 1: RECHAZADA
+by (rule assumption)
+   Isabelle: Undefined fact: "assumption" ...
+
+--- intento 2: RECHAZADA
+...
+--- intento 3: ACEPTADA
+...
+\end{lstlisting}
+Hasta cinco intentos. Para en cuanto uno sale \cd{aceptada}.
+\end{ver}
+
+Abran \cd{demostrar.py} y busquen el \cd{for}. Es el paso 5 repetido, con
+tres decisiones agregadas:
+
+\begin{enumerate}
+  \item \textbf{Memoria corta.} En cada vuelta el modelo recibe la pregunta
+    original, su último intento y la corrección. No recibe los intentos
+    anteriores.
+  \item \textbf{Las repetidas no van a Isabelle.} El diccionario \cd{vistas}
+    guarda cada demostración ya revisada con su veredicto. Si el modelo
+    devuelve una que ya propuso, se reutiliza el veredicto y se le pide
+    cambiar de estrategia.
+  \item \textbf{Se guarda el mejor intento.} La variable \cd{mejor} se queda
+    con el intento de mayor rango: \cd{aceptada}, después \cd{estilo},
+    después \cd{rechazada}.
+\end{enumerate}
+
+\begin{porque}
+  Cada decisión responde a un problema concreto. La memoria corta existe
+  porque un modelo de 3B o 4B con cinco intentos y cinco errores en el
+  mensaje empieza a mezclarlos. Saltarse las repetidas ahorra entre 4 y 9
+  segundos por verificación, y los modelos pequeños repiten mucho. Guardar
+  el mejor intento evita perder una demostración que Isabelle ya había
+  aceptado con problema de estilo, cuando el modelo la daña al tratar de
+  arreglarla. Las tres se pueden cambiar; si lo hacen, digan en el informe
+  cuál cambiaron y qué pasó. El máximo de cinco está en \cd{MAX\_INTENTOS}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 7. Lo que ve el usuario: el veredicto}
+
+Al final del paso 6 el programa imprimió uno de estos tres textos. Los
+escribe la función \cd{presentar}:
+
+\begin{lstlisting}
+VERIFICADA por Isabelle (intento 3 de 3):
+
+VERIFICADA por Isabelle, pero NO respeta el estilo pedido (usa auto):
+
+NO VERIFICADA. Despues de 5 intentos no tengo una demostracion que
+Isabelle acepte. Mi ultimo intento, que es INCORRECTO:
+\end{lstlisting}
+
+\begin{haga}
+Corran \cd{demostrar.py} con varios números hasta ver al menos dos de los
+tres finales.
+\end{haga}
+
+\begin{ojo}
+  Esta es la regla central del proyecto y está en el requisito R3: el
+  veredicto se muestra siempre, y nada se presenta como correcto si
+  Isabelle no lo aceptó. Si cambian \cd{presentar}, no quiten ninguno de
+  los tres casos.
+\end{ojo}
+
+\begin{porque}
+  Un asistente que entrega una demostración sin decir si fue verificada
+  obliga al usuario a revisarla, y entonces no le ahorró nada. Uno que dice
+  «no pude» deja claro en qué confiar. Por eso el enunciado califica la
+  honestidad del veredicto además del porcentaje de aciertos.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 8. La configuración 3 sobre varias preguntas}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 config3.py 3        # primero con 3, para ver que corre
+python3 config3.py          # despues las 58: dejenla corriendo
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+Algo de esta forma; los resultados dependen de su modelo:
+\begin{lstlisting}
+[1/3] R1/ejercicio_1     aceptada   ACE
+[2/3] R1/ejercicio_2     aceptada   REC REC ACE
+[3/3] R1/ejercicio_3     rechazada  REC REC REC REC REC
+
+Aceptadas segun el numero de intentos permitidos
+  hasta 1 intento(s):   1 de 3   #
+  hasta 2 intento(s):   1 de 3   #
+  hasta 3 intento(s):   2 de 3   ##
+  ...
+\end{lstlisting}
+\end{ver}
+
+Cada línea es el camino de una pregunta: \cd{REC REC ACE} quiere decir que
+falló dos veces y acertó a la tercera. La tabla del final dice cuántas
+preguntas quedarían aceptadas si solo se permitieran 1, 2, 3, 4 o 5
+intentos.
+
+\begin{porque}
+  Se prueba con 3 antes de las 58 porque cada verificación tarda de 4 a 9
+  segundos y cada pregunta puede gastar cinco: las 58 pueden pasar de 20
+  minutos, y es mejor descubrir un error de instalación en el primer
+  minuto. La tabla del final es la medida de la semana. Con un solo intento,
+  la configuración 3 es la 2 con Isabelle mirando. La diferencia entre la
+  primera fila y la última es lo que aporta la flecha roja.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 9. Calificar con la herramienta del profesor}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 ../../Recursos/evaluar.py ../../Recursos/benchmark_R1.json \
+        respuestas_config3.json --paralelo 4 --informe informe_c3.json
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  El mismo resumen de las semanas 1 y 2: verificadas, aceptadas con el
+  estilo pedido, \cd{estilo}, \cd{rechazada} y \cd{trampa}. El número de
+  aceptadas debe coincidir con la última fila de la tabla del paso 8.
+\end{ver}
+
+\begin{porque}
+  El asistente ya dijo cuáles verificó, pero la nota no puede salir de lo
+  que el asistente dice de sí mismo. \cd{evaluar.py} vuelve a verificar
+  todo desde cero. Si los dos números no coinciden, hay un error en el
+  programa y hay que encontrarlo antes de escribir el informe. Con este
+  resultado ya tienen la tabla de las tres configuraciones con el mismo
+  modelo.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 10. Leer los registros}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 -m json.tool veredictos_config3.json | head -20
+tail -1 registros/config3.jsonl | python3 -m json.tool | head -60
+\end{lstlisting}
+\end{haga}
+
+Quedan tres archivos:
+
+\begin{itemize}
+  \item \cd{respuestas\_config3.json}: lo que califica \cd{evaluar.py}.
+  \item \cd{veredictos\_config3.json}: el resultado y el número de intentos
+    de cada pregunta.
+  \item \cd{registros/config3.jsonl}: una línea por pregunta con los
+    pasajes recuperados, la pregunta, cada respuesta cruda del modelo, la
+    demostración extraída, el resultado y el mensaje de Isabelle.
+\end{itemize}
+
+\begin{porque}
+  Es el requisito R5, y sin registros no se califica. También son la
+  materia prima del jueves 4. La tabla dice cuántas preguntas fallaron; los
+  registros dicen cómo: si el modelo entendió el error, si corrigió otra
+  línea, si repitió lo mismo tres veces. Eso solo se sabe leyéndolos.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 11. El control: insistir sin corregir}
+
+\begin{haga}
+Hagan una copia de \cd{demostrar.py} y de \cd{config3.py} con otros
+nombres. En la copia de \cd{demostrar.py}, al final del \cd{for}, cambien
+las dos líneas que empiezan en \cd{msgs = base + [...]} por:
+\begin{lstlisting}[language=Python]
+        msgs = base
+\end{lstlisting}
+y quiten el bloque \cd{if prueba and prueba in vistas} para que las
+repetidas también cuenten. Corran la copia sobre las mismas preguntas y
+comparen las dos tablas de intentos.
+\end{haga}
+
+\begin{porque}
+  Cinco intentos son también cinco oportunidades de acertar por azar,
+  porque el modelo no responde igual cada vez. Si la configuración 3 sube
+  de 9 a 14, no se sabe cuánto de esa subida viene de leer el error y
+  cuánto de insistir. El control hace los mismos cinco intentos sin
+  devolver el error. La diferencia entre las dos curvas es lo que aporta la
+  corrección. Sin este control, el informe no puede afirmar que el modelo
+  aprovecha el mensaje de Isabelle.
+\end{porque}
+
+\begin{ojo}
+  Dos límites para el informe. En R1 las soluciones están en el corpus, así
+  que la curva mide sobre todo si el modelo copia bien cuando se le señala
+  el error; el benchmark privado mide lo demás. Y una corrida no basta: la
+  misma pregunta puede cambiar de resultado entre dos corridas del mismo
+  modelo.
+\end{ojo}
+
+% ====================================================================
+\section*{Si algo sale mal}
+
+\begin{falla}{\cd{PermissionError: ''} o \cd{FileNotFoundError: 'isabelle'}}
+  La variable \cd{ISABELLE} está vacía o apunta mal. En Mac:
+  \cd{export ISABELLE=/Applications/Isabelle2025-2.app/bin/isabelle}, con
+  la versión que tengan instalada.
+\end{falla}
+
+\begin{falla}{\cd{Connection refused} en todos los intentos}
+  El modelo no responde. Falta \cd{ollama serve} en otra terminal. El
+  programa no se cae: anota el error como respuesta y sigue, así que van a
+  ver cinco \cd{SIN} seguidos.
+\end{falla}
+
+\begin{falla}{\cd{No encuentro indice.json}}
+  Corran \cd{python3 ../../semana2/taller/indexar.py}.
+\end{falla}
+
+\begin{falla}{la primera verificación tarda mucho}
+  Es normal: Isabelle carga su imagen la primera vez. Las siguientes tardan
+  de 4 a 9 segundos.
+\end{falla}
+
+% ====================================================================
+\section*{Tarea para el jueves 4}
+
+\begin{enumerate}
+  \item Configuración 3 sobre las 58, con el mismo modelo, calificada con
+    \cd{evaluar.py} (pasos 8 y 9).
+  \item La tabla de las tres configuraciones: aceptadas, estilo,
+    rechazadas y trampa.
+  \item La curva de aceptadas con 1, 2, 3, 4 y 5 intentos.
+  \item Diez registros de preguntas que fallaron los cinco intentos,
+    leídos a mano (paso 10). ¿El modelo entendió el error o repitió lo
+    mismo?
+  \item El control del paso 11. ¿Cuánto de la mejora es corrección y
+    cuánto es insistir?
+  \item Formalización: su benchmark propio, construido con
+    \cd{construir\_benchmark.py}, corrido en las tres configuraciones.
+\end{enumerate}
+
+\end{document}
