@@ -38,9 +38,9 @@ Si ya lo habían clonado: `git pull`.
 
 Los materiales de cada jueves se publican ese día.
 
-## El modelo de la formalización (material del profesor Fabián)
+## Material nuevo del curso: conjuntos, funciones y árboles binarios
 
-La segunda mitad del proyecto es una formalización propia. El profesor compartió tres temas como modelo de lo que se espera: cada uno con una **teoría** (definiciones y lemas demostrados), un **handout** (el recorrido de la teoría en palabras) y una **relación de ejercicios** sin solución, con dificultad `[*]` a `[***]`. Están dentro del corpus:
+El profesor Fabián pidió agregar al corpus (`ConjuntoDatos/`) el material de tres temas del curso. Cada tema trae una **teoría** (definiciones y lemas demostrados), un **handout** (el recorrido de la teoría en palabras) y una **relación de ejercicios** sin solución, con dificultad `[*]` a `[***]`. Esas tres piezas tienen también la forma de la formalización que pide la segunda mitad del proyecto.
 
 | Tema | Teoría | Handout | Ejercicios |
 |---|---|---|---|
