@@ -36,6 +36,18 @@ Si ya lo habían clonado: `git pull`.
 
 Los materiales de cada jueves se publican ese día.
 
+## El modelo de la formalización (material del profesor Fabián)
+
+La segunda mitad del proyecto es una formalización propia. El profesor compartió tres temas como modelo de lo que se espera: cada uno con una **teoría** (definiciones y lemas demostrados), un **handout** (el recorrido de la teoría en palabras) y una **relación de ejercicios** sin solución, con dificultad `[*]` a `[***]`. Están dentro del corpus:
+
+| Tema | Teoría | Handout | Ejercicios |
+|---|---|---|---|
+| Conjuntos y relaciones | [`conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/conjuntos.thy) | [PDF](ConjuntoDatos/Diapositivas/conjuntos_handout.pdf) | [`Ejercicios_conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_conjuntos.thy) |
+| Funciones | [`funciones.thy`](ConjuntoDatos/TeoriasIsabelle/funciones.thy) | [PDF](ConjuntoDatos/Diapositivas/funciones_handout.pdf) | [`Ejercicios_funciones.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_funciones.thy) |
+| Árboles binarios | [`Arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Arboles_binarios.thy) | [PDF](ConjuntoDatos/Diapositivas/arboles_binarios_handout.pdf) | [`Ejercicios_arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy) |
+
+Las seis teorías compilan en Isabelle2025-2. Después de `git pull`, reconstruyan el índice: `python3 semana2/taller/indexar.py`.
+
 ## Modelos
 
 | Camino | Qué es | Cuándo |
