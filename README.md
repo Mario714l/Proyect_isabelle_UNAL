@@ -40,15 +40,19 @@ Los materiales de cada jueves se publican ese día.
 
 ## Material nuevo del curso: conjuntos, funciones y árboles binarios
 
-El profesor Fabián pidió agregar al corpus (`ConjuntoDatos/`) el material de tres temas del curso. Cada tema trae una **teoría** (definiciones y lemas demostrados), un **handout** (el recorrido de la teoría en palabras) y una **relación de ejercicios** sin solución, con dificultad `[*]` a `[***]`. Esas tres piezas tienen también la forma de la formalización que pide la segunda mitad del proyecto.
+El profesor Fabián pidió agregar al corpus (`ConjuntoDatos/`) el material de tres temas del curso. Cada tema trae una **teoría** (definiciones y lemas demostrados), un **handout** (el recorrido de la teoría en palabras) y una **relación de ejercicios** sin solución, con dificultad `[*]` a `[***]`. Cada grupo resuelve una de estas tres relaciones: primero la intenta su asistente y lo que falte lo terminan a mano en Isabelle. El grupo 4, si hace falta, toma uno de los tres temas.
 
-| Tema | Teoría | Handout | Ejercicios |
-|---|---|---|---|
-| Conjuntos y relaciones | [`conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/conjuntos.thy) | [PDF](ConjuntoDatos/Diapositivas/conjuntos_handout.pdf) | [`Ejercicios_conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_conjuntos.thy) |
-| Funciones | [`funciones.thy`](ConjuntoDatos/TeoriasIsabelle/funciones.thy) | [PDF](ConjuntoDatos/Diapositivas/funciones_handout.pdf) | [`Ejercicios_funciones.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_funciones.thy) |
-| Árboles binarios | [`Arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Arboles_binarios.thy) | [PDF](ConjuntoDatos/Diapositivas/arboles_binarios_handout.pdf) | [`Ejercicios_arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy) |
+| Grupo | Tema | Teoría | Handout | Ejercicios |
+|---|---|---|---|---|
+| 1 | Conjuntos y relaciones | [`conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/conjuntos.thy) | [PDF](ConjuntoDatos/Diapositivas/conjuntos_handout.pdf) | [`Ejercicios_conjuntos.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_conjuntos.thy) |
+| 2 | Funciones | [`funciones.thy`](ConjuntoDatos/TeoriasIsabelle/funciones.thy) | [PDF](ConjuntoDatos/Diapositivas/funciones_handout.pdf) | [`Ejercicios_funciones.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_funciones.thy) |
+| 3 | Árboles binarios | [`Arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Arboles_binarios.thy) | [PDF](ConjuntoDatos/Diapositivas/arboles_binarios_handout.pdf) | [`Ejercicios_arboles_binarios.thy`](ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy) |
 
-Las seis teorías compilan en Isabelle2025-2. Después de `git pull`, reconstruyan el índice: `python3 semana2/taller/indexar.py`.
+Las seis teorías compilan en Isabelle2025-2.
+
+**Fechas.** Miércoles 2 de diciembre al mediodía: un integrante por grupo responde el correo del curso con su grupo. Lunes 14 de diciembre al mediodía: enlace del repositorio, archivo de soluciones e informe de dos páginas, por correo al profesor Fabián y a Carlos. Martes 15 de diciembre, 4:00 p. m., presencial, salón C206: sustentación (20 minutos por grupo).
+
+Después de `git pull`, reconstruyan el índice: `python3 semana2/taller/indexar.py`.
 
 ## Modelos
 

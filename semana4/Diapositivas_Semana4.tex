@@ -95,11 +95,12 @@
       \end{block}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{2. Una formalización propia}
+      \begin{exampleblock}{2. La relación de su grupo}
         \small
-        Un tema no visto en clase, en Isabelle: al menos 8 ejercicios (dos
-        \cd{[***]}), sus soluciones y un informe informal--formal.
-        \\[0.4em]\alert{Con ellos se evalúan los asistentes de los demás.}
+        Una de las tres relaciones de ejercicios del profesor Fabián:
+        conjuntos, funciones o árboles binarios.
+        \\[0.4em]\alert{Primero la intenta su asistente; lo que falte, lo
+        terminan ustedes en Isabelle.}
       \end{exampleblock}
     \end{column}
   \end{columns}
@@ -337,10 +338,10 @@
       \\\nota{18 de sus 30 intentos no pasaron la sintaxis de Isar.}
   \end{itemize}
   \vspace{0.4em}
-  \begin{alertblock}{Para su formalización}
+  \begin{alertblock}{Para su tema}
     \small
-    Sus ejercicios evalúan a los otros grupos. Si \cd{by auto} los resuelve
-    casi todos, no distinguen a nadie.
+    Comparen siempre lo que resuelve su asistente con lo que resuelve una
+    sola línea. Y lo que pide el enunciado en palabras lo respetan ustedes.
   \end{alertblock}
 \end{frame}
 
@@ -385,23 +386,28 @@ cd semana4/taller
   \end{tabular}
 \end{frame}
 
-\begin{frame}{La entrega final}
+\begin{frame}{Su asignación y la entrega}
   \small
-  \begin{enumerate}
-    \item Repositorio con README que permita instalar y correr desde cero.
-      Sin llaves.
-    \item Las tres configuraciones sobre las 58 de R1, mismo modelo,
-      calificadas con \cd{evaluar.py}.
-    \item Registros de todas las corridas (R5). Sin registros no se
-      califica.
-    \item El control de la semana 3 y la respuesta fija.
-    \item Análisis de errores con ejemplos reales.
-    \item Formalización: enunciados, soluciones, informe informal--formal,
-      \cd{comparar\_enunciados.py} con código 0 y benchmark resoluble.
-    \item Informe técnico.
-    \item Sustentación: cualquier integrante corre el asistente en vivo y
-      explica cualquier pieza.
-  \end{enumerate}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Grupo & Tema & Ejercicios \\
+    \midrule
+    1 & Conjuntos y relaciones & \cd{Ejercicios\_conjuntos.thy} (29) \\
+    2 & Funciones & \cd{Ejercicios\_funciones.thy} (25) \\
+    3 & Árboles binarios & \cd{Ejercicios\_arboles\_binarios.thy} (24) \\
+    4 & Solo si hace falta & uno de los tres \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{Miércoles 2, mediodía:} un integrante por grupo responde
+      el correo con su grupo.
+    \item \textbf{Lunes 14, mediodía:} enlace del repositorio, archivo de
+      soluciones e informe de dos páginas, por correo a Fabián y a Carlos.
+    \item \textbf{Martes 15, 4:00 p.\,m., C206, presencial:} 20 minutos por
+      grupo. Asistente en vivo, informe y una demostración hecha a mano.
+  \end{itemize}
+  \nota{Los enlaces de cada tema están en la primera página de la guía.}
 \end{frame}
 
 \begin{frame}{Lo que más pesa}

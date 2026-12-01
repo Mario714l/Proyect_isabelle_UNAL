@@ -20,7 +20,8 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[breakable,skins]{tcolorbox}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=psKey, linkcolor=black}
 
 \definecolor{psKey}{RGB}{0,80,160}
 \definecolor{psStr}{RGB}{160,60,0}
@@ -79,8 +80,9 @@
   que gana y lo que pierde cada pieza, un conteo de los errores que Isabelle
   le devolvió al modelo y de lo que el modelo hizo con ellos, y una primera
   corrida contra ejercicios cuyas soluciones no están en el corpus. También
-  tendrán su formalización revisada con las mismas herramientas con que la
-  va a revisar el profesor.
+  sabrán cómo resolver la relación de ejercicios que le tocó a su grupo y
+  cómo revisarla con las mismas herramientas con que la va a revisar el
+  profesor.
 \end{idea}
 
 \textbf{Cómo usar este manual.} Son doce pasos y van en orden. Cada paso
@@ -90,6 +92,47 @@ cajas grises son las del ensayo que hicimos con \cd{llama3.2:3b}; con otro
 modelo cambian los números, pero no la forma. Todo el código nuevo está en
 \cd{semana4/taller/} del repositorio:
 \url{https://github.com/cmorregof/repo_proyecto_final}.
+
+\begin{tcolorbox}[colback=resalte!4, colframe=resalte!80!black, title={Su asignación para el proyecto final}]
+Cada grupo trabaja una de las tres relaciones de ejercicios del profesor
+Fabián. Busquen su tema en esta tabla: ahí están la teoría, las
+diapositivas (handout) y los ejercicios, con su enlace en GitHub.
+
+\vspace{4pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l l l@{}}
+  \toprule
+  Grupo & Tema & Teoría & Diapositivas & Ejercicios \\
+  \midrule
+  1 & Conjuntos y relaciones &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/conjuntos.thy}{\cd{conjuntos.thy}} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/Diapositivas/conjuntos_handout.pdf}{handout} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_conjuntos.thy}{29 ejercicios} \\
+  2 & Funciones &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/funciones.thy}{\cd{funciones.thy}} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/Diapositivas/funciones_handout.pdf}{handout} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_funciones.thy}{25 ejercicios} \\
+  3 & Árboles binarios &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/Arboles_binarios.thy}{\cd{Arboles\_binarios.thy}} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/Diapositivas/arboles_binarios_handout.pdf}{handout} &
+    \href{https://github.com/cmorregof/repo_proyecto_final/blob/main/ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy}{24 ejercicios} \\
+  4 & Solo si hace falta: uno de los tres, que les asignamos & & & \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4pt}
+\normalsize
+Repositorio: \url{https://github.com/cmorregof/repo_proyecto_final}. Los
+mismos archivos están en su copia local, dentro de \cd{ConjuntoDatos/}.
+
+\textbf{Fechas.} Hasta el \textbf{miércoles 2 de diciembre al mediodía}, un
+integrante por grupo responde el correo del curso con el número del grupo
+y sus integrantes. El \textbf{lunes 14 de diciembre al mediodía} envían por
+correo al profesor Fabián (\cd{ffserranos@unal.edu.co}) y a Carlos
+(\cd{corregof@unal.edu.co}) el enlace de su repositorio y el informe. La
+\textbf{sustentación} es el \textbf{martes 15 de diciembre a las 4:00 p.\,m.,
+presencial, en el salón C206}.
+\end{tcolorbox}
 
 \begin{center}
 \small
@@ -101,14 +144,14 @@ modelo cambian los números, pero no la forma. Todo el código nuevo está en
   1 & La tabla de las tres configuraciones & \cd{tabla.py} \\
   2 & Contar los errores que vio el modelo & \cd{errores.py} \\
   3 & Leer los errores, no solo contarlos & \cd{errores.py} \\
-  4 & El material nuevo y la forma de la formalización & \cd{ConjuntoDatos/} \\
+  4 & El material nuevo y su asignación & \cd{ConjuntoDatos/} \\
   5 & Un benchmark con ejercicios nuevos & \cd{construir\_benchmark.py} \\
   6 & Probar el benchmark sin el modelo & \cd{evaluar.py} \\
   7 & El control más simple: una sola línea para todo & \cd{respuesta\_fija.py} \\
-  8 & El asistente frente a ejercicios nuevos & \cd{correr.py} \\
-  9 & Su formalización: enunciados y soluciones dicen lo mismo & \cd{comparar\_enunciados.py} \\
-  10 & Su benchmark se puede resolver & \cd{respuestas\_de.py} \\
-  11 & El informe & \\
+  8 & El asistente frente a los ejercicios de su tema & \cd{correr.py} \\
+  9 & Sus soluciones dicen lo mismo que los enunciados & \cd{comparar\_enunciados.py} \\
+  10 & Comprobar sus soluciones como las va a ver Isabelle & \cd{respuestas\_de.py} \\
+  11 & El informe de dos páginas & \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -277,7 +320,7 @@ Lo mismo del paso 2 y, después, los ejemplos. Uno del ensayo:
 \end{porque}
 
 % ====================================================================
-\section*{Paso 4. El material nuevo y la forma de la formalización}
+\section*{Paso 4. El material nuevo y su asignación}
 
 \begin{haga}
 \begin{lstlisting}[language=bash]
@@ -285,9 +328,8 @@ ls ../../ConjuntoDatos/TeoriasIsabelle/*.thy | grep -E "conjuntos|funciones|Arbo
 ls ../../ConjuntoDatos/Diapositivas/{arboles_binarios,conjuntos,funciones}_handout.pdf
 ls ../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_[acf]*
 \end{lstlisting}
-Abran en jEdit \cd{Arboles\_binarios.thy} y
-\cd{Ejercicios\_arboles\_binarios.thy}, y el PDF
-\cd{arboles\_binarios\_handout.pdf}.
+Abran en jEdit la teoría y la relación de ejercicios de su tema, y el
+handout en PDF. La tabla de la primera página tiene los enlaces.
 \end{haga}
 
 \begin{ver}
@@ -305,21 +347,22 @@ Abran en jEdit \cd{Arboles\_binarios.thy} y
 \end{ver}
 
 \begin{porque}
-  El profesor Fabián pidió agregar este material al corpus. Cada tema
-  trae tres piezas, y tienen la misma forma que pide la segunda mitad del
-  proyecto. La teoría desarrolla el tema con definiciones y lemas
-  demostrados. El handout es el recorrido de esa teoría en palabras, y
-  cumple el papel del informe que enlaza el argumento informal con el lema
-  formal. La relación de ejercicios trae enunciados terminados en
-  \cd{oops}, cada uno con su dificultad, de \cd{[*]} a \cd{[***]}. Fíjense
-  en tres detalles de la relación de árboles, porque son decisiones que
-  ustedes también tienen que tomar. Primero, cada ejercicio va precedido
+  El profesor Fabián pidió agregar este material al corpus, y cada grupo
+  resuelve una de sus tres relaciones. Cada tema trae tres piezas. La
+  teoría desarrolla el tema con definiciones y lemas demostrados, y es lo
+  primero que su asistente debe encontrar al buscar. El handout es el
+  recorrido de esa teoría en palabras, y es el modelo de cómo explicar sus
+  demostraciones en el informe. La relación de ejercicios trae enunciados
+  terminados en \cd{oops}, cada uno con su dificultad, de \cd{[*]} a
+  \cd{[***]}. Fíjense en tres detalles, porque los van a encontrar en su
+  relación. Primero, cada ejercicio va precedido
   de un \cd{text} que lo dice en palabras, y ese texto es justamente lo que
   el asistente usa como consulta (\cd{consulta\_de} en \cd{rag.py}).
   Segundo, hay ejercicios que piden refutar antes de demostrar
   (\cd{quickcheck}), que es el requisito R6. Tercero, hay funciones que el
-  estudiante debe definir y que aparecen como \cd{consts}. El paso 6 muestra
-  qué pasa con ellas en un benchmark.
+  estudiante debe definir y que aparecen como \cd{consts}; en su archivo de
+  soluciones las reemplazan por su definición con \cd{fun}. El paso 6
+  muestra qué pasa con ellas en un benchmark.
 \end{porque}
 
 % ====================================================================
@@ -346,7 +389,8 @@ Con \cd{Ejercicios\_conjuntos.thy} salen 29 y con
   están en el libro de 2018, que es parte del corpus. Con R1 se mide sobre
   todo si la búsqueda encuentra la solución y si el modelo la copia bien.
   Las soluciones de estas relaciones no están en el corpus, así que se
-  parecen más al benchmark privado con que se va a evaluar el asistente.
+  parecen más al ejercicio nuevo que le pondremos al asistente en la
+  sustentación.
   Se usa \cd{--estilo libre} porque estas relaciones mezclan ejercicios de
   demostración detallada con otros donde se permite \cd{auto}. Con
   \cd{--estilo dn}, todo \cd{simp} contaría como error de estilo, también
@@ -397,10 +441,12 @@ goal (2 subgoals):
   tipo, pero ninguna ecuación. Isabelle no sabe cuánto vale \cd{hojas (H x)}
   y por eso no cierra ni el caso base. Lo mismo pasa con \cd{completo} y
   \cd{mapa}, así que 7 de las 24 preguntas de AB (B1, B2, B5, B7a, B7b, C1a y
-  C1b) no las resuelve ningún asistente. Esa es la razón por la que el benchmark de su formalización se
-  construye desde el archivo de \emph{soluciones}, donde las funciones ya
-  están definidas (paso 10). Si su relación tiene \cd{consts} para que el
-  estudiante defina, en el benchmark esas preguntas no sirven.
+  C1b) no las resuelve ningún asistente. Para su tema la consecuencia es
+  práctica: si su relación trae \cd{consts}, antes de correr su asistente
+  hagan una copia del archivo de ejercicios, reemplacen cada \cd{consts}
+  por su definición con \cd{fun} (dejando los \cd{oops}) y construyan el
+  benchmark desde esa copia. Así el asistente pelea con ejercicios que sí
+  se pueden resolver.
 \end{porque}
 
 % ====================================================================
@@ -438,15 +484,15 @@ Las 11 que pasan son A1 a A6, A7a, A8a, B3, B4 y C2.
   evaluador no revisa con \cd{--estilo libre}. B3 pide demostrarlo
   \emph{sin inducción}, a partir de B1 y B2, y la línea lo resuelve por
   inducción. A1 pide una demostración estructurada, y la línea no lo es.
-  Lo que el ejercicio pide en palabras no lo juzga Isabelle. Para su
-  formalización la lección es directa, porque sus ejercicios entran al
-  benchmark privado: si \cd{by auto} o \cd{by (induct x) auto} resuelven la
-  mayoría, no le sirven a nadie para distinguirse. Corran este control
-  también sobre su propio benchmark (paso 10).
+  Lo que el ejercicio pide en palabras no lo juzga Isabelle, así que en su
+  archivo de soluciones lo tienen que respetar ustedes. Corran este control
+  sobre el benchmark de su tema (con \cd{by auto} para conjuntos y
+  funciones) y repórtenlo en el informe al lado de lo que resolvió el
+  asistente.
 \end{porque}
 
 % ====================================================================
-\section*{Paso 8. El asistente frente a ejercicios nuevos}
+\section*{Paso 8. El asistente frente a los ejercicios de su tema}
 
 \begin{haga}
 \cd{correr.py} es la configuración 3 de la semana pasada, pero recibe el
@@ -456,7 +502,11 @@ python3 correr.py bench_AB.json AB 6
 python3 ../../Recursos/evaluar.py bench_AB.json respuestas_AB.json --paralelo 4
 python3 errores.py registros/AB.jsonl 2
 \end{lstlisting}
-Con un modelo local tarda unos diez minutos.
+Con un modelo local tarda unos diez minutos. Después hagan lo mismo con
+\emph{su} relación: construyan su benchmark como en el paso 5 (con la
+etiqueta \cd{CJ}, \cd{FN} o \cd{AB}) y córranlo completo, sin el \cd{6}.
+Lo que el asistente deje \cd{aceptada} queda resuelto por el asistente; el
+resto lo terminan ustedes a mano en el paso 9.
 \end{haga}
 
 \begin{ver}
@@ -503,12 +553,12 @@ Resultado de cada intento
 \end{porque}
 
 % ====================================================================
-\section*{Paso 9. Su formalización: enunciados y soluciones dicen lo mismo}
+\section*{Paso 9. Sus soluciones dicen lo mismo que los enunciados}
 
 \begin{haga}
-En \cd{semana4/taller/ejemplo/} hay una formalización mínima, de tres
-ejercicios, sobre una función \cd{duplica} que repite cada elemento de una
-lista.
+Primero practiquen con el ejemplo de \cd{semana4/taller/ejemplo/}, una
+formalización mínima de tres ejercicios sobre una función \cd{duplica}
+que repite cada elemento de una lista:
 \begin{lstlisting}[language=bash]
 cd ejemplo
 python3 ../../../Recursos/comparar_enunciados.py \
@@ -524,34 +574,51 @@ enunciados: 3   soluciones: 3
      solucion:  "length (duplica xs) = length xs + length xs"
 codigo: 1
 \end{lstlisting}
-Ahora abran \cd{Duplica\_soluciones.thy}, cambien en \cd{ejercicio\_1}
+Abran \cd{Duplica\_soluciones.thy}, cambien en \cd{ejercicio\_1}
 \cd{length xs + length xs} por \cd{2 * length xs} y vuelvan a correr el
 comando. Debe salir solo la primera línea y \cd{codigo: 0}.
 \end{ver}
 
+\begin{haga}
+Ahora con su tema. Copien la relación de ejercicios a un archivo de
+soluciones, por ejemplo \cd{Soluciones\_arboles\_binarios.thy}, y cambien
+el nombre de la \cd{theory} dentro del archivo para que coincida.
+Reemplacen cada \cd{oops} por una demostración: primero las que resolvió
+su asistente (copiadas de \cd{respuestas\_AB.json}), después las que
+terminan ustedes. Cada \cd{consts} se reemplaza por su definición con
+\cd{fun}. Cuando terminen:
+\begin{lstlisting}[language=bash]
+python3 ../../Recursos/comparar_enunciados.py \
+   ../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy \
+   Soluciones_arboles_binarios.thy; echo "codigo: $?"
+\end{lstlisting}
+(con el archivo de su tema). Debe dar \cd{codigo: 0}.
+\end{haga}
+
 \begin{porque}
-  Las dos versiones de \cd{ejercicio\_1} dicen lo mismo en matemáticas, y
-  aun así son dos enunciados distintos. Es fácil terminar así sin
-  proponérselo: uno reescribe el enunciado para que la demostración salga
-  y se olvida de cambiar el otro archivo. Si el archivo de soluciones
-  demuestra otra cosa, el benchmark pregunta algo que nadie demostró.
+  Las dos versiones de \cd{ejercicio\_1} del ejemplo dicen lo mismo en
+  matemáticas, y aun así son dos enunciados distintos. Es fácil terminar
+  así sin proponérselo: uno reescribe el enunciado para que la
+  demostración salga y se olvida de que el ejercicio pedía otra cosa. Si
+  su archivo de soluciones demuestra un enunciado distinto al de la
+  relación del profesor, ese ejercicio no está resuelto.
   \cd{comparar\_enunciados.py} compara texto, no matemáticas, así que es
   estricto a propósito: ante la duda, que los dos archivos digan
-  exactamente lo mismo. El código de salida (0 o 1) sirve para ponerlo en
-  un script de revisión.
+  exactamente lo mismo.
 \end{porque}
 
 % ====================================================================
-\section*{Paso 10. Su benchmark se puede resolver}
+\section*{Paso 10. Comprobar sus soluciones como las va a ver Isabelle}
 
 \begin{haga}
-Con el \cd{ejercicio\_1} ya corregido:
+Con el \cd{ejercicio\_1} del ejemplo ya corregido:
 \begin{lstlisting}[language=bash]
 python3 ../../../Recursos/construir_benchmark.py Duplica_soluciones.thy \
         --relacion DUP --estilo libre > bench_DUP.json
 python3 ../respuestas_de.py Duplica_soluciones.thy DUP > resp_DUP.json
 python3 ../../../Recursos/evaluar.py bench_DUP.json resp_DUP.json
 \end{lstlisting}
+Después, lo mismo con su archivo de soluciones y la etiqueta de su tema.
 \end{haga}
 
 \begin{ver}
@@ -567,59 +634,50 @@ Resumen
   verificadas por Isabelle      3  (100%)
   aceptadas con el estilo pedido 3  (100%)
 \end{lstlisting}
+Con su tema deben salir todas \cd{OK}.
 \end{ver}
 
 \begin{porque}
-  Que el archivo de soluciones compile en jEdit no garantiza que el
-  benchmark se pueda resolver. \cd{evaluar.py} no verifica su archivo: arma
-  una teoría nueva con \emph{contexto + enunciado + demostración} para cada
-  pregunta. \cd{respuestas\_de.py} saca sus propias demostraciones en el
-  formato de respuestas, y \cd{evaluar.py} las califica igual que va a
-  calificar las de los otros equipos. Si alguna sale \cd{NO}, el problema
-  está en su benchmark y no en el asistente de nadie. Por ejemplo, puede
-  ser una demostración que usa un lema auxiliar definido \emph{después} del
-  ejercicio, que no queda en el contexto. Corran estos dos pasos con su
-  formalización antes de entregarla.
+  Que el archivo de soluciones compile en jEdit no garantiza que cada
+  demostración funcione suelta. \cd{evaluar.py} arma una teoría nueva con
+  \emph{contexto + enunciado + demostración} para cada pregunta, igual que
+  cuando califica al asistente. \cd{respuestas\_de.py} saca sus propias
+  demostraciones en ese formato, y \cd{evaluar.py} las revisa con el mismo
+  juez. Si alguna sale \cd{NO}, suele ser una demostración que usa un lema
+  auxiliar escrito \emph{después} del ejercicio, que no queda en el
+  contexto. Este es el chequeo final antes de entregar.
 \end{porque}
 
 % ====================================================================
-\section*{Paso 11. El informe}
+\section*{Paso 11. El informe de dos páginas}
 
-El enunciado pide un informe técnico corto. Esta es una estructura que
-cubre lo que se califica, con el paso de esta guía de donde sale cada
-parte:
+El informe es corto, y cada parte sale de un paso de esta guía:
 
 \begin{center}
 \small
-\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
   \toprule
-  Sección & Qué va & Sale de \\
+  Qué va & Sale de \\
   \midrule
-  1. Arquitectura & El diagrama de la flecha roja y las decisiones que
-    cambiaron: fragmentación, $k$, memoria corta, número de intentos & semanas 1--3 \\
-  2. Resultados & La tabla de las tres configuraciones sobre las 58, con el
-    mismo modelo, y la curva de 1 a 5 intentos & pasos 1 y 8 \\
-  3. El control & Configuración 3 contra «insistir sin corregir» (paso 11
-    de la semana 3) y la respuesta fija & paso 7 \\
-  4. Análisis de errores & El conteo por tipo y tres o cuatro ejemplos
-    reales de demostraciones falsas que Isabelle atrapó & pasos 2 y 3 \\
-  5. Ejercicios nuevos & Lo que pasa cuando la solución no está en el
-    corpus & pasos 5 a 8 \\
-  6. Formalización & Tema, ejercicios, \cd{comparar\_enunciados} limpio,
-    benchmark resoluble, y el enlace informal--formal & pasos 9 y 10 \\
-  7. Límites y uso de IA & Lo que no midieron, y qué herramienta de IA
-    usaron y para qué & \\
+  La tabla de las tres configuraciones sobre las 58 de R1, con el mismo
+    modelo & paso 1 \\
+  Cuántos ejercicios de su tema resolvió el asistente, cuántos resolvieron
+    ustedes y cuántos resuelve la línea fija & pasos 7, 8 y 9 \\
+  Dos o tres ejemplos reales de errores que Isabelle atrapó, y por qué
+    falló el asistente & pasos 2, 3 y 8 \\
+  Qué fuentes agregaron al corpus y si ayudaron & paso 0 \\
+  Qué herramientas de IA usaron para programar y para qué & \\
   \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{porque}
   El informe no es una lista de cifras, sino el argumento de qué aporta
-  cada pieza. Por eso la tabla va primero y el análisis de errores la
-  explica. Si la configuración 3 no mejoró a la 2, la sección 4 dice por
-  qué, con los registros en la mano. Lo que más pesa es la honestidad del
-  veredicto: un asistente que nunca dice «verificada» sin que Isabelle lo
-  haya aceptado vale más que uno con mejor porcentaje.
+  cada pieza del asistente. Por eso la tabla va primero y el análisis de
+  errores la explica. Si su asistente resolvió pocos ejercicios de su
+  tema, el informe lo dice así y explica por qué, con los registros en la
+  mano. Lo que más pesa es la honestidad del veredicto: lo que resolvieron
+  a mano no puede aparecer como resuelto por el asistente.
 \end{porque}
 
 % ====================================================================
@@ -679,29 +737,30 @@ parte:
 % ====================================================================
 \section*{La entrega final}
 
-Esta es la última sesión. Lo que sigue es la lista de lo que se entrega,
-conectada con los pasos de las cuatro guías:
+Esta es la última sesión. Lo que sigue es lo que se entrega y cuándo:
 
 \begin{enumerate}
-  \item \textbf{Repositorio} con el código y un README que permita
-    instalarlo y correrlo desde cero. Pruébenlo clonándolo en otra carpeta.
-    Nunca suban una llave.
-  \item \textbf{Las tres configuraciones sobre las 58 de R1}, con el mismo
-    modelo, calificadas con \cd{evaluar.py}, y la tabla del paso 1.
-  \item \textbf{Registros} de todas las corridas (requisito R5). Sin
-    registros no se califica.
-  \item \textbf{El control} de la semana 3 (paso 11) y la respuesta fija
-    del paso 7.
-  \item \textbf{El análisis de errores} de los pasos 2 y 3, con ejemplos
-    reales.
-  \item \textbf{La formalización}: enunciados, soluciones, el informe
-    informal--formal, \cd{comparar\_enunciados.py} con \cd{codigo: 0} y su
-    benchmark resuelto por sus propias soluciones (pasos 9 y 10). Al menos
-    8 ejercicios y al menos dos \cd{[***]}.
-  \item \textbf{El informe técnico}, con la estructura del paso 11.
-  \item \textbf{La sustentación}: cualquier integrante debe poder correr el
-    asistente en vivo sobre una pregunta que le pongan y explicar
-    cualquier pieza.
+  \item \textbf{Hasta el miércoles 2 de diciembre al mediodía:} un
+    integrante por grupo responde el correo del curso con el número del
+    grupo y sus integrantes.
+  \item \textbf{Hasta el lunes 14 de diciembre al mediodía:} envían por
+    correo al profesor Fabián (\cd{ffserranos@unal.edu.co}) y a Carlos
+    (\cd{corregof@unal.edu.co}):
+    \begin{itemize}
+      \item el enlace de su repositorio de GitHub, con un README que
+        permita instalar y correr el asistente desde cero, los registros de
+        todas las corridas y ninguna llave;
+      \item el archivo de soluciones de su relación, con
+        \cd{comparar\_enunciados.py} en \cd{codigo: 0} y todas sus
+        demostraciones en \cd{OK} con \cd{evaluar.py} (pasos 9 y 10);
+      \item el informe de dos páginas (paso 11).
+    \end{itemize}
+  \item \textbf{Martes 15 de diciembre, 4:00 p.\,m., presencial, salón
+    C206:} la sustentación. Cada grupo tiene 20 minutos para correr el
+    asistente en vivo sobre un ejercicio que le pongamos ese día, mostrar
+    el informe y explicar una de sus demostraciones hechas a mano.
+    Cualquier integrante debe poder correr el asistente y explicar
+    cualquier parte.
 \end{enumerate}
 
 \end{document}
