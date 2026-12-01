@@ -1,0 +1,417 @@
+% ============================================================================
+%  El espejo: medir el asistente, leer sus errores y preparar la entrega
+%  Asesoría del proyecto final · Razonamiento Automático (prof. Fabián Serrano)
+%  UNAL Manizales · Semana 4 · 1 de diciembre de 2026
+%  Mismo formato de las semanas anteriores: Beamer Boadilla, pdflatex (dos veces).
+%  Manual: Manual_Semana4.tex
+% ============================================================================
+\documentclass[10pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+\usepackage{alltt}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[circle]
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psCom}{RGB}{120,120,120}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\setbeamercolor{alerted text}{fg=resalte}
+
+\newcommand{\apuesta}[1]{%
+  \begin{center}\large\color{resalte}\textbf{#1}\end{center}}
+\newcommand{\clave}[1]{\textcolor{psKey}{#1}}
+\newcommand{\carlos}[1]{\textcolor{red}{[[ #1 ]]}}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% --- Isabelle en alltt (como lo muestra jEdit) ---
+\newcommand{\sImp}{\(\longrightarrow\)}
+\newcommand{\kw}[1]{\textcolor{psKey}{\textbf{#1}}}
+\newcommand{\str}[1]{\textcolor{psStr}{#1}}
+\newcommand{\R}[1]{{\setlength{\fboxsep}{1pt}%
+  \colorbox{resalte!12}{\ttfamily\bfseries\textcolor{resalte}{#1}}}}
+\newcommand{\nota}[1]{{\small\itshape\color{psCom} #1}}
+\newcommand{\cd}[1]{\texttt{#1}}
+% colores usados por los diagramas
+\colorlet{azul}{psKey}\colorlet{verde}{confiable}\colorlet{granate}{resalte}
+
+% --- Python y terminal en listings ---
+\lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{psCom}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!5}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.4em, belowskip=0.4em}
+
+\title[Semana 4: El espejo]{El espejo: medir, leer los errores y entregar}
+\subtitle{Asesoría del proyecto final --- Semana 4}
+\author{Carlos Orrego}
+\institute[UNAL]{Razonamiento Automático --- Prof.\ Fabián Serrano \\ Universidad Nacional de Colombia --- Sede Manizales}
+\date{1 de diciembre de 2026}
+
+\begin{document}
+
+\maketitle
+
+% =====================================================================
+\begin{frame}{Hoy, en una frase}
+  \vspace{1em}
+  \begin{block}{Al salir de esta clase\ldots}
+    \large
+    \ldots tienen las piezas del informe final: la tabla de sus tres
+    configuraciones, el análisis de los errores que Isabelle atrapó, una
+    prueba con ejercicios nuevos y su formalización revisada.
+  \end{block}
+  \vspace{0.6em}
+  \nota{Hoy no se construye ninguna pieza nueva del asistente. Se le pone
+  un espejo delante.}
+\end{frame}
+
+\begin{frame}{El proyecto tiene dos mitades}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. El asistente}
+        \small
+        Busca en los documentos del curso, propone una demostración y se la
+        hace verificar a Isabelle. Si falla, corrige y reintenta.
+        \\[0.4em]\alert{Semanas 1, 2 y 3.}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{2. Una formalización propia}
+        \small
+        Un tema no visto en clase, en Isabelle: al menos 8 ejercicios (dos
+        \cd{[***]}), sus soluciones y un informe informal--formal.
+        \\[0.4em]\alert{Con ellos se evalúan los asistentes de los demás.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \apuesta{El modelo propone; Isabelle decide.}
+\end{frame}
+
+\begin{frame}{La arquitectura que construimos}
+  \begin{center}
+  \begin{tikzpicture}[
+      caja/.style={draw=azul, fill=azul!6, rounded corners=2pt,
+                   minimum height=2.2em, align=center, font=\scriptsize,
+                   text width=2.1cm},
+      isa/.style={caja, draw=verde, fill=verde!8},
+      flecha/.style={-{Stealth[length=2mm]}, thick, azul!80},
+      node distance=0.45cm and 0.45cm]
+    \node[caja] (corpus) {Corpus\\ {\tiny PDF, \texttt{.thy}}};
+    \node[caja, right=of corpus] (frag) {Fragmentar\\ e indexar};
+    \node[caja, right=of frag] (rec) {Recuperar\\ pasajes};
+    \node[caja, right=of rec] (llm) {Modelo de\\ lenguaje};
+    \node[caja, above=of rec] (preg) {Pregunta};
+    \node[isa, below=0.8cm of llm] (ver) {\textbf{Verificador}\\ Isabelle};
+    \node[caja, below=0.8cm of rec] (resp) {Respuesta\\ y veredicto};
+    \draw[flecha] (corpus) -- (frag);
+    \draw[flecha] (frag) -- (rec);
+    \draw[flecha] (preg) -- (rec);
+    \draw[flecha] (rec) -- (llm);
+    \draw[flecha] (llm.south east) ++(-0.35,0) coordinate (a) -- (a |- ver.north);
+    \draw[flecha, granate] (ver.north west) ++(0.35,0) coordinate (b) -- (b |- llm.south)
+       node[midway, left, font=\tiny, text=granate] {error};
+    \draw[flecha] (ver) -- (resp);
+    \node[font=\tiny, text=psCom, below=0.05cm of corpus] {semana 2};
+    \node[font=\tiny, text=psCom, above=0.05cm of llm] {semana 1};
+    \node[font=\tiny, text=psCom, right=0.1cm of ver] {semana 3};
+  \end{tikzpicture}
+  \end{center}
+  \nota{Cada jueves agregó una caja y dejó algo funcionando. La flecha roja
+  fue la última.}
+\end{frame}
+
+\begin{frame}{Los cuatro jueves}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Jueves & Nombre & Construimos & Requisitos \\
+    \midrule
+    1 · 5 nov & El hilo & el modelo solo: la línea base (C1) & R5 \\
+    2 · 12 nov & La biblioteca & buscar en el corpus y citar (C2) & R1, R2 \\
+    3 · 19 nov & La flecha roja & verificar con Isabelle y corregir (C3) & R3, R4 \\
+    \alert{4 · hoy} & \alert{El espejo} & \alert{medir, leer errores, formalización} & \alert{informe} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.5em}
+  \nota{Regla de todo el proyecto: se califica la mejora sobre la línea base
+  del mismo modelo, no el porcentaje absoluto.}
+\end{frame}
+
+% =====================================================================
+\section{Lo que hemos hecho}
+
+\begin{frame}{Semana 1 · El hilo}
+  \begin{itemize}
+    \item Un modelo gratuito: Ollama en su computador o OpenRouter
+      \cd{:free}. Se cambia en un solo lugar, \cd{CONFIG}.
+    \item La configuración 1: el modelo solo, sin búsqueda ni verificación.
+      Es la línea base contra la que se mide todo lo demás.
+    \item Desde el primer día, un registro por respuesta (R5).
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{alertblock}{Lo que enseñó el ensayo}
+    \small
+    Con la primera versión del extractor, 44 de las 58 respuestas salieron
+    \cd{trampa}: el modelo repetía el enunciado del lema. Limpiar la
+    respuesta también es parte del asistente.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Semana 2 · La biblioteca}
+  \begin{itemize}
+    \item El corpus se fragmenta por lemas, no por tamaño: un lema partido
+      por la mitad no le sirve a nadie.
+    \item Los símbolos se normalizan: \cd{\textbackslash<and>} en los
+      \cd{.thy} y $\wedge$ en los PDF deben encontrarse igual.
+    \item Búsqueda BM25 con pares de palabras, en Python puro.
+    \item Cada respuesta conceptual cita el fragmento que usó (R1, R2).
+  \end{itemize}
+  \vspace{0.6em}
+  \nota{En el ensayo, la solución exacta de R1 quedó de primera en 57 de las
+  58 búsquedas. Con palabras sueltas eran 3.}
+\end{frame}
+
+\begin{frame}{Semana 3 · La flecha roja}
+  \begin{itemize}
+    \item \cd{revisar}: la misma función con que califica el profesor. Un
+      solo juez.
+    \item \cd{correccion}: el error de Isabelle, traducido a la línea de la
+      demostración del modelo.
+    \item El bucle: hasta 5 intentos, memoria corta, las repetidas no van a
+      Isabelle, se guarda el mejor intento.
+    \item El veredicto siempre se muestra. Nada se presenta como verificado
+      si Isabelle no lo aceptó (R3).
+  \end{itemize}
+  \vspace{0.6em}
+  \nota{Y el control: insistir cinco veces sin devolver el error, para saber
+  cuánto aporta leerlo.}
+\end{frame}
+
+% =====================================================================
+\section{El espejo}
+
+\begin{frame}{Lo que pasó en el ensayo}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \cd{llama3.2:3b}, 20 preguntas de R1\\[0.5em]
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & C1 & C2 & C3 \\
+        \midrule
+        aceptadas & 3 & \textbf{9} & 7 \\
+        rechazadas & 16 & 11 & 13 \\
+        trampa & 1 & 0 & 0 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item La búsqueda ganó 9 preguntas y perdió 3.
+        \item La corrección no rescató ninguna: 0 de 52 reintentos.
+        \item C3 perdió dos que C2 resolvía, porque el modelo no responde
+          igual dos veces.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \nota{Un resultado que no confirma lo esperado también se reporta, y se
+  explica. Hoy lo explicamos con los registros.}
+\end{frame}
+
+\begin{frame}{Qué le dijo Isabelle al modelo}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        72 intentos & \\
+        \midrule
+        la regla no aplica & 62\,\% \\
+        no cierra la meta & 11\,\% \\
+        aceptada & 10\,\% \\
+        hecho inexistente & 7\,\% \\
+        estructura de Isar & 7\,\% \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      Después de una corrección, el modelo\ldots\\[0.3em]
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        cambió poco & 50\,\% \\
+        cambió mucho & 37\,\% \\
+        repitió lo mismo & 13\,\% \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  \nota{El modelo lee el error, pero responde con retoques que no atacan el
+  problema. Sale de \cd{errores.py}, paso 2 de la guía.}
+\end{frame}
+
+\begin{frame}[fragile]{Un error que vale la pena leer}
+\begin{lstlisting}
+--- R1/ejercicio_5, intento 3
+    have 4: "q" using 2 by (rule contraposo)
+   Isabelle: Undefined fact: "contraposo"
+
+--- R1/ejercicio_5, intento 4
+    have 4: "q" using 2 by (erule contraposito)
+   Isabelle: Undefined fact: "contraposito"
+\end{lstlisting}
+  \begin{itemize}
+    \item El modelo inventó una regla. Isabelle le dijo que no existe, y
+      el modelo inventó otra.
+    \item Es una cita inventada, como en R2, pero dentro de una
+      demostración. Isabelle la atrapó.
+    \item Este es el tipo de ejemplo que pide el análisis de errores del
+      informe.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{La segunda mitad}
+
+\begin{frame}{El material nuevo del profesor Fabián}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Tema & Teoría & Handout & Ejercicios \\
+    \midrule
+    Conjuntos y relaciones & \cd{conjuntos.thy} & PDF & 29 \\
+    Funciones & \cd{funciones.thy} & PDF & 25 \\
+    Árboles binarios & \cd{Arboles\_binarios.thy} & PDF & 24 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Teoría}: definiciones y lemas demostrados.
+    \item \textbf{Handout}: el recorrido de la teoría en palabras.
+    \item \textbf{Ejercicios}: enunciados con \cd{oops}, de \cd{[*]} a
+      \cd{[***]}, cada uno con su \cd{text}.
+  \end{itemize}
+  \nota{Así se ve la formalización que ustedes entregan. Ya está en
+  \cd{ConjuntoDatos/}: hagan \cd{git pull} y reconstruyan el índice.}
+\end{frame}
+
+\begin{frame}{Ejercicios cuyas soluciones no están en el corpus}
+  Con la relación de árboles: 24 preguntas.
+  \vspace{0.5em}
+  \begin{itemize}
+    \item \textbf{7 no las resuelve nadie}: \cd{hojas}, \cd{internos},
+      \cd{completo} y \cd{mapa} son \cd{consts}, sin ecuaciones.
+      \\\nota{Por eso un benchmark se construye desde las soluciones.}
+    \item \textbf{11 las resuelve una sola línea}, la misma para todas:
+      \cd{by (induct a) auto}.
+      \\\nota{Ese número mide el benchmark, no el asistente.}
+    \item \textbf{Lo que pide el texto no lo juzga Isabelle}: B3 dice «sin
+      inducción», y la línea lo resuelve por inducción.
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{alertblock}{Para su formalización}
+    \small
+    Sus ejercicios evalúan a los otros grupos. Si \cd{by auto} los resuelve
+    casi todos, no distinguen a nadie.
+  \end{alertblock}
+\end{frame}
+
+% =====================================================================
+\section{Hoy}
+
+\begin{frame}{Recorrido de hoy}
+  \begin{center}
+  \begin{tabular}{@{}rll@{}}
+    \toprule
+    Minutos & Parte & Pasos de la guía \\
+    \midrule
+    0--10 & Dónde estamos (estas diapositivas) & \\
+    10--35 & Medir: la tabla y los errores & 0 a 3 \\
+    35--55 & El modelo de Fabián y los ejercicios nuevos & 4 a 7 \\
+    55--80 & El asistente frente a ejercicios nuevos & 8 \\
+    80--105 & Su formalización y el informe & 9 a 11 \\
+    105--120 & La entrega y la sustentación & \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.4em}
+  \nota{Todo está en \cd{semana4/Manual\_Semana4.pdf}. Cada paso trae el
+  comando, lo que deben ver y por qué se hace.}
+\end{frame}
+
+\begin{frame}[fragile]{Para empezar}
+\begin{lstlisting}[language=bash]
+cd repo_proyecto_final
+git pull
+python3 semana2/taller/indexar.py | tail -2
+#   lemas con demostracion: 653      (antes: 588)
+cd semana4/taller
+\end{lstlisting}
+  \vspace{0.4em}
+  \begin{tabular}{@{}ll@{}}
+    \cd{tabla.py} & las tres configuraciones lado a lado \\
+    \cd{errores.py} & qué dijo Isabelle y qué hizo el modelo \\
+    \cd{correr.py} & la configuración 3 sobre cualquier benchmark \\
+    \cd{respuesta\_fija.py} & el control de una sola línea \\
+    \cd{respuestas\_de.py} & sus soluciones como respuestas \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{La entrega final}
+  \small
+  \begin{enumerate}
+    \item Repositorio con README que permita instalar y correr desde cero.
+      Sin llaves.
+    \item Las tres configuraciones sobre las 58 de R1, mismo modelo,
+      calificadas con \cd{evaluar.py}.
+    \item Registros de todas las corridas (R5). Sin registros no se
+      califica.
+    \item El control de la semana 3 y la respuesta fija.
+    \item Análisis de errores con ejemplos reales.
+    \item Formalización: enunciados, soluciones, informe informal--formal,
+      \cd{comparar\_enunciados.py} con código 0 y benchmark resoluble.
+    \item Informe técnico.
+    \item Sustentación: cualquier integrante corre el asistente en vivo y
+      explica cualquier pieza.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Lo que más pesa}
+  \vspace{1.5em}
+  \begin{block}{}
+    \large
+    Un asistente que resuelve el 30\,\% y nunca miente sobre el veredicto
+    vale más que uno que resuelve el 60\,\% y a veces presenta pruebas sin
+    verificar.
+  \end{block}
+  \vspace{1em}
+  \apuesta{El modelo propone; Isabelle decide.}
+\end{frame}
+
+\end{document}

@@ -25,6 +25,8 @@ Si ya lo habían clonado: `git pull`.
 
 **Semana 3:** `cd semana3/taller && python3 paso1_verificar.py`, después `python3 demostrar.py 5` (un ejercicio, intento por intento), luego `python3 config3.py 3`. Necesita la variable `ISABELLE` y el `indice.json` de la semana 2.
 
+**Semana 4:** `git pull`, `python3 semana2/taller/indexar.py` (el corpus creció) y luego `cd semana4/taller && python3 tabla.py ...`, `python3 errores.py ...` y `python3 correr.py bench_AB.json AB 6`. El manual dice qué va en cada `...`.
+
 ## Materiales semana a semana
 
 | Jueves | Tema | Manual | Diapositivas | Código |
@@ -32,7 +34,7 @@ Si ya lo habían clonado: `git pull`.
 | 1 · 5 nov | **El hilo:** el modelo y la línea base (configuración 1) | [Manual (PDF)](semana1/Manual_Semana1.pdf) | [Diapositivas (PDF)](semana1/Diapositivas_Semana1.pdf) | [`semana1/taller/`](semana1/taller) |
 | 2 · 12 nov | **La biblioteca:** buscar en los documentos y citar (configuración 2) | [Manual (PDF)](semana2/Manual_Semana2.pdf) | [Diapositivas (PDF)](semana2/Diapositivas_Semana2.pdf) | [`semana2/taller/`](semana2/taller) |
 | 3 · 19 nov | **La flecha roja:** verificar con Isabelle y corregir (configuración 3) | [Manual (PDF)](semana3/Manual_Semana3.pdf) | [Diapositivas (PDF)](semana3/Diapositivas_Semana3.pdf) | [`semana3/taller/`](semana3/taller) |
-| 4 | **El espejo:** evaluar, analizar errores, informe | — | — | — |
+| 4 · 1 dic | **El espejo:** medir, leer los errores, ejercicios nuevos y la entrega | [Manual (PDF)](semana4/Manual_Semana4.pdf) | [Diapositivas (PDF)](semana4/Diapositivas_Semana4.pdf) | [`semana4/taller/`](semana4/taller) |
 
 Los materiales de cada jueves se publican ese día.
 
@@ -80,4 +82,7 @@ semana1/            Manual, diapositivas y taller de la configuración 1
 semana2/            Corpus, índice BM25, configuración 2 y preguntas con citas
 semana3/            Verificación con Isabelle y corrección: configuración 3
   taller/           revisar.py, demostrar.py, config3.py y los pasos 1 a 3
+semana4/            Medir, analizar errores, ejercicios nuevos y la entrega
+  taller/           tabla.py, errores.py, correr.py, respuesta_fija.py, respuestas_de.py
+    ejemplo/        una formalización mínima para practicar comparar_enunciados.py
 ```

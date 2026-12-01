@@ -1,0 +1,686 @@
+% =============================================================================
+%  Manual del estudiante · Proyecto final, semana 4 («El espejo»)
+%  Razonamiento Automático (prof. Fabián Serrano) · UNAL Manizales
+%  Compilar: pdflatex Manual_Semana4.tex (dos veces)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Manual del estudiante · semana 4}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Al final de hoy}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Manual del estudiante --- Semana 4}\\[0.4em]
+  {\large El espejo: medir el asistente, leer sus errores y preparar la entrega}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Razonamiento Automático · Prof.\ Fabián Serrano\\
+  Asesoría: Carlos Orrego · UNAL Manizales · 1 de diciembre de 2026}
+\end{center}
+
+\begin{idea}
+  Hoy no se construye ninguna pieza nueva del asistente: se le pone un espejo
+  delante. Al terminar tendrán la tabla de las tres configuraciones con lo
+  que gana y lo que pierde cada pieza, un conteo de los errores que Isabelle
+  le devolvió al modelo y de lo que el modelo hizo con ellos, y una primera
+  corrida contra ejercicios cuyas soluciones no están en el corpus. También
+  tendrán su formalización revisada con las mismas herramientas con que la
+  va a revisar el profesor.
+\end{idea}
+
+\textbf{Cómo usar este manual.} Son doce pasos y van en orden. Cada paso
+tiene tres cajas: la azul dice qué escribir en la terminal, la gris muestra
+lo que debe salir y la verde explica por qué se hace. Las salidas de las
+cajas grises son las del ensayo que hicimos con \cd{llama3.2:3b}; con otro
+modelo cambian los números, pero no la forma. Todo el código nuevo está en
+\cd{semana4/taller/} del repositorio:
+\url{https://github.com/cmorregof/repo_proyecto_final}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  Paso & Qué hacen & Archivo \\
+  \midrule
+  0 & Traer el código y el material nuevo & \cd{indexar.py} \\
+  1 & La tabla de las tres configuraciones & \cd{tabla.py} \\
+  2 & Contar los errores que vio el modelo & \cd{errores.py} \\
+  3 & Leer los errores, no solo contarlos & \cd{errores.py} \\
+  4 & Lo que les toca entregar: el modelo de Fabián & \cd{ConjuntoDatos/} \\
+  5 & Un benchmark con ejercicios nuevos & \cd{construir\_benchmark.py} \\
+  6 & Probar el benchmark sin el modelo & \cd{evaluar.py} \\
+  7 & El control más simple: una sola línea para todo & \cd{respuesta\_fija.py} \\
+  8 & El asistente frente a ejercicios nuevos & \cd{correr.py} \\
+  9 & Su formalización: enunciados y soluciones dicen lo mismo & \cd{comparar\_enunciados.py} \\
+  10 & Su benchmark se puede resolver & \cd{respuestas\_de.py} \\
+  11 & El informe & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ====================================================================
+\section*{Paso 0. Traer el código y el material nuevo}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+cd repo_proyecto_final
+git pull
+python3 semana2/taller/indexar.py | tail -2
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+  lemas con demostracion: 653
+Listo: indice.json
+\end{lstlisting}
+  Antes del \cd{git pull} el índice tenía 588 lemas con demostración.
+\end{ver}
+
+\begin{porque}
+  El profesor Fabián compartió tres teorías de clase (\cd{conjuntos.thy},
+  \cd{funciones.thy}, \cd{Arboles\_binarios.thy}), sus tres handouts y tres
+  relaciones de ejercicios sin solución. Quedaron dentro de
+  \cd{ConjuntoDatos/}, así que son parte del corpus. El índice no se
+  actualiza solo: si no lo reconstruyen, el asistente sigue buscando en el
+  corpus de la semana pasada y nunca encuentra los lemas nuevos.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 1. La tabla de las tres configuraciones}
+
+\begin{haga}
+Desde \cd{semana4/taller}, con los tres informes que dejó \cd{evaluar.py} en
+las semanas 1, 2 y 3 (ajusten las rutas a donde los guardaron):
+\begin{lstlisting}[language=bash]
+cd semana4/taller
+python3 tabla.py ../../semana2/taller/informe_c1.json \
+                 ../../semana2/taller/informe_c2.json \
+                 ../../semana3/taller/informe_c3.json
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+Las 20 primeras preguntas de R1 en el ensayo:
+\begin{lstlisting}
+                      C1      C2      C3
+aceptada               3       9       7
+rechazada             16      11      13
+trampa                 1       0       0
+preguntas             20      20      20
+
+De C1 a C2: ganan 9, pierden 3
+   pierde  R1/ejercicio_13  (aceptada -> rechazada)
+   pierde  R1/ejercicio_14  (aceptada -> rechazada)
+   pierde  R1/ejercicio_15  (aceptada -> rechazada)
+
+De C2 a C3: ganan 0, pierden 2
+   pierde  R1/ejercicio_10  (aceptada -> rechazada)
+   pierde  R1/ejercicio_11  (aceptada -> rechazada)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Esta tabla es la columna vertebral del informe, porque el enunciado
+  califica la mejora sobre la línea base del mismo modelo. Las dos
+  primeras columnas dicen que la búsqueda ayudó: de 3 a 9. La tercera dice
+  algo incómodo, y por eso hay que mirarla con cuidado. La configuración 3
+  no rescató ninguna pregunta y perdió dos que la 2 sí resolvía. El primer
+  intento de la configuración 3 es la misma pregunta de la configuración 2,
+  así que la diferencia entre las dos columnas viene de que el modelo no
+  responde igual dos veces. Por eso la tabla lista también las preguntas que
+  se pierden: el total esconde que una pieza gana unas y pierde otras. Si
+  su tabla sale así, el informe lo dice así y explica por qué; un resultado
+  que no confirma lo esperado también vale.
+\end{porque}
+
+\begin{ojo}
+  Los tres informes deben ser del mismo benchmark y del mismo modelo.
+  \cd{tabla.py} se niega a comparar informes con preguntas distintas.
+\end{ojo}
+
+% ====================================================================
+\section*{Paso 2. Contar los errores que vio el modelo}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 errores.py ../../semana3/taller/registros/config3.jsonl
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+20 preguntas, 72 intentos
+
+Resultado de cada intento
+  la regla no aplica       45  (62%)
+  no cierra la meta         8  (11%)
+  aceptada                  7  (10%)
+  hecho inexistente         5  (7%)
+  estructura de Isar        5  (7%)
+  sintaxis o simbolos       1  (1%)
+  metodo inexistente        1  (1%)
+
+Que hizo el modelo despues de una correccion (52 reintentos)
+  cambio poco              26  (50%)
+  cambio mucho             19  (37%)
+  repitio lo mismo          7  (13%)
+
+Por pregunta
+  nunca aceptada                   13
+  aceptada al primer intento        7
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El análisis de errores del informe necesita números, y los registros de
+  la semana 3 ya los tienen: cada intento trae el mensaje de Isabelle.
+  \cd{errores.py} clasifica cada mensaje por su primera frase. Por ejemplo,
+  \cd{Failed to apply initial proof method} pasa a «la regla no aplica» y
+  \cd{Undefined fact} pasa a «hecho inexistente». Después compara cada
+  intento con el siguiente para ver qué hizo el modelo con la corrección. En
+  el ensayo, dos de cada tres errores fueron reglas que no aplicaban, y en
+  la mitad de los reintentos el modelo cambió muy poco. Eso explica la
+  tabla del paso 1 mejor que cualquier opinión: el modelo lee el error, pero
+  responde con retoques que no atacan el problema. Los nombres de las
+  categorías están al principio de \cd{errores.py}; si su modelo produce
+  muchos «otro», agreguen la categoría que falta.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 3. Leer los errores, no solo contarlos}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 errores.py ../../semana3/taller/registros/config3.jsonl 2
+\end{lstlisting}
+El \cd{2} pide dos ejemplos reales de cada tipo de error.
+\end{haga}
+
+\begin{ver}
+Lo mismo del paso 2 y, después, los ejemplos. Uno del ensayo:
+\begin{lstlisting}
+=== hecho inexistente ===
+--- R1/ejercicio_5, intento 3
+    have 4: "q" using 2 by (rule contraposo)
+   Isabelle: Undefined fact: "contraposo" (linea 85)
+--- R1/ejercicio_5, intento 4
+    have 4: "q" using 2 by (erule contraposito)
+   Isabelle: Undefined fact: "contraposito" (linea 85)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El conteo dice cuántos errores hubo; los ejemplos dicen qué clase de
+  error es cada uno. En este caso el modelo inventó una regla,
+  \cd{contraposo}. Isabelle le respondió que no existe, y el modelo inventó
+  otra con un nombre parecido, \cd{contraposito}. Leyó el mensaje y lo
+  obedeció a medias. Es una alucinación de cita, la misma del requisito R2,
+  pero dentro de una demostración, y es el tipo de ejemplo real que el
+  enunciado pide para el análisis de errores. Escojan tres o cuatro de sus
+  registros que cuenten cosas distintas y explíquenlos en el informe.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 4. Lo que les toca entregar: el modelo de Fabián}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+ls ../../ConjuntoDatos/TeoriasIsabelle/*.thy | grep -E "conjuntos|funciones|Arboles"
+ls ../../ConjuntoDatos/Diapositivas/{arboles_binarios,conjuntos,funciones}_handout.pdf
+ls ../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_[acf]*
+\end{lstlisting}
+Abran en jEdit \cd{Arboles\_binarios.thy} y
+\cd{Ejercicios\_arboles\_binarios.thy}, y el PDF
+\cd{arboles\_binarios\_handout.pdf}.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+../../ConjuntoDatos/TeoriasIsabelle/Arboles_binarios.thy
+../../ConjuntoDatos/TeoriasIsabelle/conjuntos.thy
+../../ConjuntoDatos/TeoriasIsabelle/funciones.thy
+../../ConjuntoDatos/Diapositivas/arboles_binarios_handout.pdf
+../../ConjuntoDatos/Diapositivas/conjuntos_handout.pdf
+../../ConjuntoDatos/Diapositivas/funciones_handout.pdf
+../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy
+../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_conjuntos.thy
+../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_funciones.thy
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Cada tema trae tres piezas, y son las mismas que pide la segunda mitad
+  del proyecto. La teoría desarrolla el tema con definiciones y lemas
+  demostrados. El handout es el recorrido de esa teoría en palabras, y
+  cumple el papel del informe que enlaza el argumento informal con el lema
+  formal. La relación de ejercicios trae enunciados terminados en
+  \cd{oops}, cada uno con su dificultad, de \cd{[*]} a \cd{[***]}. Fíjense
+  en tres detalles de la relación de árboles, porque son decisiones que
+  ustedes también tienen que tomar. Primero, cada ejercicio va precedido
+  de un \cd{text} que lo dice en palabras, y ese texto es justamente lo que
+  el asistente usa como consulta (\cd{consulta\_de} en \cd{rag.py}).
+  Segundo, hay ejercicios que piden refutar antes de demostrar
+  (\cd{quickcheck}), que es el requisito R6. Tercero, hay funciones que el
+  estudiante debe definir y que aparecen como \cd{consts}. El paso 6 muestra
+  qué pasa con ellas en un benchmark.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 5. Un benchmark con ejercicios nuevos}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 ../../Recursos/construir_benchmark.py \
+   ../../ConjuntoDatos/TeoriasIsabelle/Ejercicios/Ejercicios_arboles_binarios.thy \
+   --relacion AB --estilo libre > bench_AB.json
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+24 preguntas
+\end{lstlisting}
+Con \cd{Ejercicios\_conjuntos.thy} salen 29 y con
+\cd{Ejercicios\_funciones.thy}, 25.
+\end{ver}
+
+\begin{porque}
+  Hasta ahora el asistente solo se ha medido en R1, y las soluciones de R1
+  están en el libro de 2018, que es parte del corpus. Con R1 se mide sobre
+  todo si la búsqueda encuentra la solución y si el modelo la copia bien.
+  Las soluciones de estas relaciones no están en el corpus, así que se
+  parecen más al benchmark privado con que se va a evaluar el asistente.
+  Se usa \cd{--estilo libre} porque estas relaciones mezclan ejercicios de
+  demostración detallada con otros donde se permite \cd{auto}. Con
+  \cd{--estilo dn}, todo \cd{simp} contaría como error de estilo, también
+  en los ejercicios que lo permiten.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 6. Probar el benchmark sin el modelo}
+
+\begin{haga}
+El archivo \cd{respuestas\_prueba\_AB.json} trae dos demostraciones escritas
+a mano, una para \cd{ejercicio\_A1} y otra para \cd{ejercicio\_B1}. Las
+otras 22 preguntas quedan sin respuesta.
+\begin{lstlisting}[language=bash]
+python3 ../../Recursos/evaluar.py bench_AB.json respuestas_prueba_AB.json \
+        --informe informe_prueba_AB.json
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+OK  AB/ejercicio_A1
+ -  AB/ejercicio_A2
+...
+NO  AB/ejercicio_B1
+...
+Resumen
+  preguntas                     24
+  verificadas por Isabelle      1  (4%)
+  aceptadas con el estilo pedido 1  (4%)
+  rechazada                     1
+  sin respuesta                 22
+\end{lstlisting}
+El motivo del rechazo está en \cd{informe\_prueba\_AB.json}:
+\begin{lstlisting}
+Failed to finish proof (linea 183):
+goal (2 subgoals):
+1. /\x. hojas (H x) = Suc (internos (H x))
+...
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Antes de gastar una hora de modelo hay que saber si el benchmark se puede
+  resolver. Las dos respuestas son la misma línea, \cd{by (induct a) auto}.
+  En A1 funciona. En B1 no puede funcionar, porque en el archivo de
+  enunciados \cd{hojas} e \cd{internos} son \cd{consts}: tienen nombre y
+  tipo, pero ninguna ecuación. Isabelle no sabe cuánto vale \cd{hojas (H x)}
+  y por eso no cierra ni el caso base. Lo mismo pasa con \cd{completo} y
+  \cd{mapa}, así que 7 de las 24 preguntas de AB (B1, B2, B5, B7a, B7b, C1a y
+  C1b) no las resuelve ningún asistente. Esa es la razón por la que el benchmark de su formalización se
+  construye desde el archivo de \emph{soluciones}, donde las funciones ya
+  están definidas (paso 10). Si su relación tiene \cd{consts} para que el
+  estudiante defina, en el benchmark esas preguntas no sirven.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 7. El control más simple: una sola línea para todo}
+
+\begin{haga}
+\begin{lstlisting}[language=bash]
+python3 respuesta_fija.py bench_AB.json "by (induct a) auto" > fija_AB.json
+python3 ../../Recursos/evaluar.py bench_AB.json fija_AB.json --paralelo 4
+\end{lstlisting}
+Tarda unos dos minutos.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+24 respuestas iguales: by (induct a) auto
+OK  AB/ejercicio_A1
+OK  AB/ejercicio_A2
+...
+Resumen
+  preguntas                     24
+  verificadas por Isabelle      11  (46%)
+  aceptadas con el estilo pedido 11  (46%)
+  rechazada                     13
+\end{lstlisting}
+Las 11 que pasan son A1 a A6, A7a, A8a, B3, B4 y C2.
+\end{ver}
+
+\begin{porque}
+  Una línea que no lee el enunciado resuelve 11 de las 24 preguntas, y de
+  las 17 que se pueden resolver (paso 6) son casi dos de cada tres. Ese
+  número no mide ningún asistente: mide el benchmark. Un asistente que
+  saque 11 en AB no demostró nada que no hiciera esta línea, así que el
+  informe debe comparar contra ella. También muestra dos cosas que el
+  evaluador no revisa con \cd{--estilo libre}. B3 pide demostrarlo
+  \emph{sin inducción}, a partir de B1 y B2, y la línea lo resuelve por
+  inducción. A1 pide una demostración estructurada, y la línea no lo es.
+  Lo que el ejercicio pide en palabras no lo juzga Isabelle. Para su
+  formalización la lección es directa, porque sus ejercicios entran al
+  benchmark privado: si \cd{by auto} o \cd{by (induct x) auto} resuelven la
+  mayoría, no le sirven a nadie para distinguirse. Corran este control
+  también sobre su propio benchmark (paso 10).
+\end{porque}
+
+% ====================================================================
+\section*{Paso 8. El asistente frente a ejercicios nuevos}
+
+\begin{haga}
+\cd{correr.py} es la configuración 3 de la semana pasada, pero recibe el
+benchmark por la línea de comandos. Primero con 6 preguntas:
+\begin{lstlisting}[language=bash]
+python3 correr.py bench_AB.json AB 6
+python3 ../../Recursos/evaluar.py bench_AB.json respuestas_AB.json --paralelo 4
+python3 errores.py registros/AB.jsonl
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+La forma; los resultados dependen de su modelo:
+\begin{lstlisting}
+[1/6] AB/ejercicio_A1            aceptada   ACE
+[2/6] AB/ejercicio_A2            rechazada  REC REC REC REC REC
+...
+Aceptadas segun el numero de intentos permitidos
+  hasta 1 intento(s):   ...
+\end{lstlisting}
+Después vienen el resumen de \cd{evaluar.py}, donde las otras 18 preguntas
+salen \cd{sin respuesta}, y el conteo de \cd{errores.py}.
+\end{ver}
+
+\begin{porque}
+  Es el mismo bucle de la semana 3 frente a preguntas cuya solución no
+  está en el corpus. Comparen tres números sobre las mismas seis preguntas:
+  lo que resolvió su asistente, lo que resolvió la línea fija del paso 7
+  (A1 a A6 caen todas en la línea fija) y lo que resolvía en R1. Si el
+  asistente queda por debajo de la línea fija, el modelo está escribiendo
+  demostraciones más complicadas de lo necesario, y los registros dicen
+  cuáles. Corran primero 6 porque cada pregunta puede gastar cinco
+  verificaciones; las 24 pueden pasar de media hora con un modelo local.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 9. Su formalización: enunciados y soluciones dicen lo mismo}
+
+\begin{haga}
+En \cd{semana4/taller/ejemplo/} hay una formalización mínima, de tres
+ejercicios, sobre una función \cd{duplica} que repite cada elemento de una
+lista.
+\begin{lstlisting}[language=bash]
+cd ejemplo
+python3 ../../../Recursos/comparar_enunciados.py \
+        Duplica_enunciados.thy Duplica_soluciones.thy; echo "codigo: $?"
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+enunciados: 3   soluciones: 3
+  DIFIERE ejercicio_1
+     enunciado: "length (duplica xs) = 2 * length xs"
+     solucion:  "length (duplica xs) = length xs + length xs"
+codigo: 1
+\end{lstlisting}
+Ahora abran \cd{Duplica\_soluciones.thy}, cambien en \cd{ejercicio\_1}
+\cd{length xs + length xs} por \cd{2 * length xs} y vuelvan a correr el
+comando. Debe salir solo la primera línea y \cd{codigo: 0}.
+\end{ver}
+
+\begin{porque}
+  Las dos versiones de \cd{ejercicio\_1} dicen lo mismo en matemáticas, y
+  aun así son dos enunciados distintos. Es fácil terminar así sin
+  proponérselo: uno reescribe el enunciado para que la demostración salga
+  y se olvida de cambiar el otro archivo. Si el archivo de soluciones
+  demuestra otra cosa, el benchmark pregunta algo que nadie demostró.
+  \cd{comparar\_enunciados.py} compara texto, no matemáticas, así que es
+  estricto a propósito: ante la duda, que los dos archivos digan
+  exactamente lo mismo. El código de salida (0 o 1) sirve para ponerlo en
+  un script de revisión.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 10. Su benchmark se puede resolver}
+
+\begin{haga}
+Con el \cd{ejercicio\_1} ya corregido:
+\begin{lstlisting}[language=bash]
+python3 ../../../Recursos/construir_benchmark.py Duplica_soluciones.thy \
+        --relacion DUP --estilo libre > bench_DUP.json
+python3 ../respuestas_de.py Duplica_soluciones.thy DUP > resp_DUP.json
+python3 ../../../Recursos/evaluar.py bench_DUP.json resp_DUP.json
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}
+3 preguntas
+3 demostraciones
+OK  DUP/ejercicio_1
+OK  DUP/ejercicio_2
+OK  DUP/ejercicio_3
+
+Resumen
+  preguntas                     3
+  verificadas por Isabelle      3  (100%)
+  aceptadas con el estilo pedido 3  (100%)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Que el archivo de soluciones compile en jEdit no garantiza que el
+  benchmark se pueda resolver. \cd{evaluar.py} no verifica su archivo: arma
+  una teoría nueva con \emph{contexto + enunciado + demostración} para cada
+  pregunta. \cd{respuestas\_de.py} saca sus propias demostraciones en el
+  formato de respuestas, y \cd{evaluar.py} las califica igual que va a
+  calificar las de los otros equipos. Si alguna sale \cd{NO}, el problema
+  está en su benchmark y no en el asistente de nadie. Por ejemplo, puede
+  ser una demostración que usa un lema auxiliar definido \emph{después} del
+  ejercicio, que no queda en el contexto. Corran estos dos pasos con su
+  formalización antes de entregarla.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 11. El informe}
+
+El enunciado pide un informe técnico corto. Esta es una estructura que
+cubre lo que se califica, con el paso de esta guía de donde sale cada
+parte:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+  \toprule
+  Sección & Qué va & Sale de \\
+  \midrule
+  1. Arquitectura & El diagrama de la flecha roja y las decisiones que
+    cambiaron: fragmentación, $k$, memoria corta, número de intentos & semanas 1--3 \\
+  2. Resultados & La tabla de las tres configuraciones sobre las 58, con el
+    mismo modelo, y la curva de 1 a 5 intentos & pasos 1 y 8 \\
+  3. El control & Configuración 3 contra «insistir sin corregir» (paso 11
+    de la semana 3) y la respuesta fija & paso 7 \\
+  4. Análisis de errores & El conteo por tipo y tres o cuatro ejemplos
+    reales de demostraciones falsas que Isabelle atrapó & pasos 2 y 3 \\
+  5. Ejercicios nuevos & Lo que pasa cuando la solución no está en el
+    corpus & pasos 5 a 8 \\
+  6. Formalización & Tema, ejercicios, \cd{comparar\_enunciados} limpio,
+    benchmark resoluble, y el enlace informal--formal & pasos 9 y 10 \\
+  7. Límites y uso de IA & Lo que no midieron, y qué herramienta de IA
+    usaron y para qué & \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{porque}
+  El informe no es una lista de cifras, sino el argumento de qué aporta
+  cada pieza. Por eso la tabla va primero y el análisis de errores la
+  explica. Si la configuración 3 no mejoró a la 2, la sección 4 dice por
+  qué, con los registros en la mano. Lo que más pesa es la honestidad del
+  veredicto: un asistente que nunca dice «verificada» sin que Isabelle lo
+  haya aceptado vale más que uno con mejor porcentaje.
+\end{porque}
+
+% ====================================================================
+\section*{Si algo sale mal}
+
+\begin{falla}{\cd{Los informes no son del mismo benchmark}}
+  \cd{tabla.py} recibió informes con preguntas distintas. Suele pasar
+  cuando una configuración se corrió con \cd{3} preguntas de prueba y otra
+  con las 58. Vuelvan a calificar con \cd{evaluar.py} sobre el mismo
+  \cd{benchmark\_R1.json}.
+\end{falla}
+
+\begin{falla}{\cd{FileNotFoundError: ... config3.jsonl}}
+  Los registros quedan donde se corrió \cd{config3.py}, en la carpeta
+  \cd{registros/} de esa terminal. Búsquenlos con
+  \cd{find ../.. -name "config3.jsonl"}.
+\end{falla}
+
+\begin{falla}{\cd{No encuentro indice.json} al correr \cd{correr.py}}
+  Corran el paso 0: \cd{python3 ../../semana2/taller/indexar.py}.
+\end{falla}
+
+\begin{falla}{todas las preguntas de AB salen \cd{SIN} o con \cd{ERROR}}
+  El modelo no responde. Falta \cd{ollama serve} en otra terminal o la
+  variable \cd{OPENROUTER\_API\_KEY}.
+\end{falla}
+
+\begin{falla}{\cd{PermissionError: ''} o \cd{FileNotFoundError: 'isabelle'}}
+  La variable \cd{ISABELLE} está vacía o apunta mal. En Mac:
+  \cd{export ISABELLE=/Applications/Isabelle2025-2.app/bin/isabelle}, con la
+  versión que tengan instalada.
+\end{falla}
+
+% ====================================================================
+\section*{Los límites de lo que midieron}
+
+\begin{itemize}
+  \item \textbf{Una corrida no basta.} La misma pregunta cambia de
+    resultado entre dos corridas del mismo modelo; el paso 1 lo muestra con
+    los ejercicios 10 y 11. Una diferencia de una o dos preguntas entre
+    configuraciones no permite decir que una es mejor.
+  \item \textbf{R1 mide sobre todo la búsqueda}, porque sus soluciones
+    están en el corpus.
+  \item \textbf{«No está en el corpus» no es del todo cierto.} Las notas
+    de 2013 traen una relación de árboles binarios completos con
+    \cd{hojas}; búsquenlo con \cd{python3 ../../semana2/taller/buscar.py
+    "hojas internos arbol" 3}. Un ejercicio parecido en el corpus puede
+    ayudar al asistente, y eso hay que decirlo al reportar.
+  \item \textbf{Las categorías de \cd{errores.py} son por palabra clave.}
+    Un mensaje con dos errores cuenta solo por el primero, y «cambió poco»
+    es una medida de texto, no de matemáticas.
+  \item \textbf{Las relaciones de Fabián usan, en ejercicios posteriores,
+    lemas de los anteriores.} En el benchmark construido desde los
+    enunciados, esos lemas terminan en \cd{oops} y no están disponibles.
+\end{itemize}
+
+% ====================================================================
+\section*{La entrega final}
+
+Esta es la última sesión. Lo que sigue es la lista de lo que se entrega,
+conectada con los pasos de las cuatro guías:
+
+\begin{enumerate}
+  \item \textbf{Repositorio} con el código y un README que permita
+    instalarlo y correrlo desde cero. Pruébenlo clonándolo en otra carpeta.
+    Nunca suban una llave.
+  \item \textbf{Las tres configuraciones sobre las 58 de R1}, con el mismo
+    modelo, calificadas con \cd{evaluar.py}, y la tabla del paso 1.
+  \item \textbf{Registros} de todas las corridas (requisito R5). Sin
+    registros no se califica.
+  \item \textbf{El control} de la semana 3 (paso 11) y la respuesta fija
+    del paso 7.
+  \item \textbf{El análisis de errores} de los pasos 2 y 3, con ejemplos
+    reales.
+  \item \textbf{La formalización}: enunciados, soluciones, el informe
+    informal--formal, \cd{comparar\_enunciados.py} con \cd{codigo: 0} y su
+    benchmark resuelto por sus propias soluciones (pasos 9 y 10). Al menos
+    8 ejercicios y al menos dos \cd{[***]}.
+  \item \textbf{El informe técnico}, con la estructura del paso 11.
+  \item \textbf{La sustentación}: cualquier integrante debe poder correr el
+    asistente en vivo sobre una pregunta que le pongan y explicar
+    cualquier pieza.
+\end{enumerate}
+
+\end{document}
