@@ -454,32 +454,52 @@ benchmark por la línea de comandos. Primero con 6 preguntas:
 \begin{lstlisting}[language=bash]
 python3 correr.py bench_AB.json AB 6
 python3 ../../Recursos/evaluar.py bench_AB.json respuestas_AB.json --paralelo 4
-python3 errores.py registros/AB.jsonl
+python3 errores.py registros/AB.jsonl 2
 \end{lstlisting}
+Con un modelo local tarda unos diez minutos.
 \end{haga}
 
 \begin{ver}
-La forma; los resultados dependen de su modelo:
+El ensayo con \cd{llama3.2:3b}; con otro modelo cambian los números:
 \begin{lstlisting}
-[1/6] AB/ejercicio_A1            aceptada   ACE
+[1/6] AB/ejercicio_A1            rechazada  REC REC REC REC REC
 [2/6] AB/ejercicio_A2            rechazada  REC REC REC REC REC
 ...
+[6/6] AB/ejercicio_A6            rechazada  REC REC REC REC REC
+
 Aceptadas segun el numero de intentos permitidos
-  hasta 1 intento(s):   ...
+  hasta 1 intento(s):   0 de 6
+  ...
+  hasta 5 intento(s):   0 de 6
 \end{lstlisting}
-Después vienen el resumen de \cd{evaluar.py}, donde las otras 18 preguntas
-salen \cd{sin respuesta}, y el conteo de \cd{errores.py}.
+En \cd{evaluar.py}, las otras 18 preguntas salen \cd{sin respuesta}. Y
+\cd{errores.py} da:
+\begin{lstlisting}
+6 preguntas, 30 intentos
+
+Resultado de cada intento
+  sintaxis o simbolos      18  (60%)
+  la regla no aplica        7  (23%)
+  hecho inexistente         5  (17%)
+\end{lstlisting}
 \end{ver}
 
 \begin{porque}
-  Es el mismo bucle de la semana 3 frente a preguntas cuya solución no
-  está en el corpus. Comparen tres números sobre las mismas seis preguntas:
-  lo que resolvió su asistente, lo que resolvió la línea fija del paso 7
-  (A1 a A6 caen todas en la línea fija) y lo que resolvía en R1. Si el
-  asistente queda por debajo de la línea fija, el modelo está escribiendo
-  demostraciones más complicadas de lo necesario, y los registros dicen
-  cuáles. Corran primero 6 porque cada pregunta puede gastar cinco
-  verificaciones; las 24 pueden pasar de media hora con un modelo local.
+  Es el mismo bucle de la semana 3, ahora frente a preguntas cuya solución
+  no está en el corpus. En el ensayo, el asistente resolvió 0 de 6. Las
+  mismas seis las resuelve la línea fija del paso 7, así que el asistente
+  quedó por debajo de una respuesta que no lee el enunciado. Los registros
+  explican por qué. La búsqueda sí funcionó: trajo lemas de
+  \cd{Arboles\_binarios.thy} demostrados con \cd{by (induct a) auto}. Pero
+  el modelo no los copió. En cambio escribió demostraciones estructuradas
+  largas, y 18 de los 30 intentos ni siquiera pasaron la sintaxis de Isar.
+  En A1, además, uno de los pasajes venía de \cd{T6.thy}, donde los árboles
+  se llaman \cd{Hoja} y \cd{Nodo}, y el modelo usó esos nombres en los
+  cinco intentos. Esto no cuestiona la verificación: Isabelle no dejó pasar
+  ninguna demostración falsa. Lo que muestra es que un modelo pequeño
+  imita la forma de lo que lee, y no el método que le serviría. Comparen
+  con su propio modelo, y guarden lo que salga para la sección 5 del
+  informe.
 \end{porque}
 
 % ====================================================================

@@ -332,8 +332,9 @@
     \item \textbf{11 las resuelve una sola línea}, la misma para todas:
       \cd{by (induct a) auto}.
       \\\nota{Ese número mide el benchmark, no el asistente.}
-    \item \textbf{Lo que pide el texto no lo juzga Isabelle}: B3 dice «sin
-      inducción», y la línea lo resuelve por inducción.
+    \item \textbf{El asistente} (\cd{llama3.2:3b}, A1 a A6): \textbf{0 de 6}.
+      La línea fija resuelve las seis.
+      \\\nota{18 de sus 30 intentos no pasaron la sintaxis de Isar.}
   \end{itemize}
   \vspace{0.4em}
   \begin{alertblock}{Para su formalización}
