@@ -1,0 +1,380 @@
+[
+ {
+  "id": "R1/ejercicio_1",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_2",
+  "estilo_pedido": "dn",
+  "segundos": 27.8,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 47)"
+ },
+ {
+  "id": "R1/ejercicio_3",
+  "estilo_pedido": "dn",
+  "segundos": 30.9,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 59)"
+ },
+ {
+  "id": "R1/ejercicio_4",
+  "estilo_pedido": "dn",
+  "segundos": 30.7,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 70)"
+ },
+ {
+  "id": "R1/ejercicio_5",
+  "estilo_pedido": "dn",
+  "segundos": 31.3,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 80)"
+ },
+ {
+  "id": "R1/ejercicio_6",
+  "estilo_pedido": "dn",
+  "segundos": 30.1,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "R1/ejercicio_7",
+  "estilo_pedido": "dn",
+  "segundos": 30.4,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 100):\nusing this:\np\ngoal (1 subgoal):\n1. q ?\np\nAt command \"by\" (línea 100)"
+ },
+ {
+  "id": "R1/ejercicio_8",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_9",
+  "estilo_pedido": "dn",
+  "segundos": 30.6,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"show\" (línea 119)"
+ },
+ {
+  "id": "R1/ejercicio_10",
+  "estilo_pedido": "dn",
+  "segundos": 30.9,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 129): keyword \"is\" expected,\nbut identifier p (línea 129) was found\nAt command \"<malformed>\" (línea 129)"
+ },
+ {
+  "id": "R1/ejercicio_11",
+  "estilo_pedido": "dn",
+  "segundos": 31.2,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 138)"
+ },
+ {
+  "id": "R1/ejercicio_12",
+  "estilo_pedido": "dn",
+  "segundos": 31.5,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 149): command expected,\nbut quoted string \"q ? r\" (línea 149) was found\nAt command \"<malformed>\" (línea 149)\nFailed to finish proof (línea 148):\ngoal (1 subgoal):\n1. p ?\nq ?\nr\nAt command \"by\" (línea 148)"
+ },
+ {
+  "id": "R1/ejercicio_13",
+  "estilo_pedido": "dn",
+  "segundos": 31.9,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 165): command expected,\nbut keyword , (línea 165) was found\nAt command \"<malformed>\" (línea 165)"
+ },
+ {
+  "id": "R1/ejercicio_14",
+  "estilo_pedido": "dn",
+  "segundos": 32.1,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 173): command expected,\nbut keyword : (línea 173) was found\nAt command \"<malformed>\" (línea 172)"
+ },
+ {
+  "id": "R1/ejercicio_15",
+  "estilo_pedido": "dn",
+  "segundos": 33.1,
+  "resultado": "rechazada",
+  "detalle": "Type unification failed: No type arity bool :: one\nType error in application: incompatible operand type\nOperator:  Trueprop :: bool ? prop\nOperand:   1 :: ??'a\nAt command \"assume\" (línea 183)"
+ },
+ {
+  "id": "R1/ejercicio_16",
+  "estilo_pedido": "dn",
+  "segundos": 31.5,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 192)"
+ },
+ {
+  "id": "R1/ejercicio_17",
+  "estilo_pedido": "dn",
+  "segundos": 32.9,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 202)"
+ },
+ {
+  "id": "R1/ejercicio_18",
+  "estilo_pedido": "dn",
+  "segundos": 31.0,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"thus\" (línea 213)\nAt command \"thus\" (línea 213)\nFailed to finish proof (línea 212):\ngoal (1 subgoal):\n1. ?P ?\n(p ?\nq)\nAt command \"by\" (línea 212)"
+ },
+ {
+  "id": "R1/ejercicio_19",
+  "estilo_pedido": "dn",
+  "segundos": 30.8,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 223): command expected,\nbut identifier r (línea 223) was found\nAt command \"<malformed>\" (línea 223)\nFailed to finish proof (línea 222):\ngoal (1 subgoal):\n1. (p ? q ? r) ?\n?Q\nAt command \"by\" (línea 222)"
+ },
+ {
+  "id": "R1/ejercicio_20",
+  "estilo_pedido": "dn",
+  "segundos": 31.7,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 233): command expected,\nbut quoted string \"r\" (línea 233) was found\nAt command \"<malformed>\" (línea 233)\nFailed to apply initial proof method (línea 232):\ngoal (1 subgoal):\n1. (p ? q) ?\n(p ?\nr)\nAt command \"by\" (línea 232)"
+ },
+ {
+  "id": "R1/ejercicio_21",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_22",
+  "estilo_pedido": "dn",
+  "segundos": 31.9,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 253): command expected,\nbut identifier q (línea 253) was found\nAt command \"<malformed>\" (línea 253)"
+ },
+ {
+  "id": "R1/ejercicio_23",
+  "estilo_pedido": "dn",
+  "segundos": 31.9,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"show\" (línea 262)"
+ },
+ {
+  "id": "R1/ejercicio_24",
+  "estilo_pedido": "dn",
+  "segundos": 33.8,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 272)"
+ },
+ {
+  "id": "R1/ejercicio_25",
+  "estilo_pedido": "dn",
+  "segundos": 34.2,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 285):\ngoal (1 subgoal):\n1. p\nAt command \"by\" (línea 285)"
+ },
+ {
+  "id": "R1/ejercicio_26",
+  "estilo_pedido": "dn",
+  "segundos": 34.6,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"show\" (línea 295)"
+ },
+ {
+  "id": "R1/ejercicio_27",
+  "estilo_pedido": "dn",
+  "segundos": 34.5,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 305)"
+ },
+ {
+  "id": "R1/ejercicio_28",
+  "estilo_pedido": "dn",
+  "segundos": 34.3,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 315)"
+ },
+ {
+  "id": "R1/ejercicio_29",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_30",
+  "estilo_pedido": "dn",
+  "segundos": 34.7,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 335):\ngoal (1 subgoal):\n1. p\nAt command \"by\" (línea 335)"
+ },
+ {
+  "id": "R1/ejercicio_31",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_32",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_33",
+  "estilo_pedido": "dn",
+  "segundos": 33.6,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 365)"
+ },
+ {
+  "id": "R1/ejercicio_34",
+  "estilo_pedido": "dn",
+  "segundos": 35.8,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 375)"
+ },
+ {
+  "id": "R1/ejercicio_35",
+  "estilo_pedido": "dn",
+  "segundos": 34.9,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"show\" (línea 385)"
+ },
+ {
+  "id": "R1/ejercicio_36",
+  "estilo_pedido": "dn",
+  "segundos": 34.7,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 395)"
+ },
+ {
+  "id": "R1/ejercicio_37",
+  "estilo_pedido": "dn",
+  "segundos": 32.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "R1/ejercicio_38",
+  "estilo_pedido": "dn",
+  "segundos": 36.1,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof:\ngoal (1 subgoal):\n1. p ?\nr\nAt command \"..\" (línea 420)"
+ },
+ {
+  "id": "R1/ejercicio_39",
+  "estilo_pedido": "dn",
+  "segundos": 35.2,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"show\" (línea 427)"
+ },
+ {
+  "id": "R1/ejercicio_40",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_41",
+  "estilo_pedido": "dn",
+  "segundos": 34.6,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 446):\ngoal (1 subgoal):\n1. ¬ q ?\n¬ p\nAt command \"by\" (línea 446)"
+ },
+ {
+  "id": "R1/ejercicio_42",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_43",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_44",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_45",
+  "estilo_pedido": "dn",
+  "segundos": 35.0,
+  "resultado": "rechazada",
+  "detalle": "Failed to refine any pending goal\nAt command \"..\" (línea 486)"
+ },
+ {
+  "id": "R1/ejercicio_46",
+  "estilo_pedido": "dn",
+  "segundos": 33.3,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 492)\nat \"\"\nFailed to parse prop\nAt command \"show\" (línea 492)"
+ },
+ {
+  "id": "R1/ejercicio_47",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_48",
+  "estilo_pedido": "dn",
+  "segundos": 33.6,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"with\" (línea 514)\nAt command \"with\" (línea 514)\nOuter syntax error (línea 513): command expected,\nbut identifier p (línea 513) was found\nAt command \"<malformed>\" (línea 513)"
+ },
+ {
+  "id": "R1/ejercicio_49",
+  "estilo_pedido": "dn",
+  "segundos": 33.4,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 523)\nat \"\"\nFailed to parse prop\nAt command \"have\" (línea 523)"
+ },
+ {
+  "id": "R1/ejercicio_50",
+  "estilo_pedido": "dn",
+  "segundos": 35.5,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 530)"
+ },
+ {
+  "id": "R1/ejercicio_51",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_52",
+  "estilo_pedido": "dn",
+  "segundos": 35.4,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 551)\nat \"\"\nFailed to parse prop\nAt command \"show\" (línea 550)"
+ },
+ {
+  "id": "R1/ejercicio_53",
+  "estilo_pedido": "dn",
+  "segundos": 36.0,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method:\ngoal (1 subgoal):\n1. p\nAt command \"proof\" (línea 561)"
+ },
+ {
+  "id": "R1/ejercicio_54",
+  "estilo_pedido": "dn",
+  "segundos": 36.3,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 568): command expected,\nbut identifier p (línea 568) was found\nAt command \"<malformed>\" (línea 568)\nFailed to finish proof (línea 568):\ngoal (1 subgoal):\n1. p ?\nq\nAt command \"by\" (línea 568)"
+ },
+ {
+  "id": "R1/ejercicio_55",
+  "estilo_pedido": "dn",
+  "segundos": 33.6,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 578)\nat \")\"\nFailed to parse prop\nAt command \"have\" (línea 578)"
+ },
+ {
+  "id": "R1/ejercicio_56",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_57",
+  "estilo_pedido": "dn",
+  "segundos": 36.9,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 598)\nBad context for command \"assume\" (línea 600)\nAt command \"assume\" (línea 600)"
+ },
+ {
+  "id": "R1/ejercicio_58",
+  "estilo_pedido": "dn",
+  "segundos": 14.5,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"thus\" (línea 609)\nAt command \"thus\" (línea 609)\nOuter syntax error (línea 608): command expected,\nbut quoted string \"q\" (línea 608) was found\nAt command \"<malformed>\" (línea 608)"
+ }
+]

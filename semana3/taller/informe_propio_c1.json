@@ -1,0 +1,34 @@
+[
+ {
+  "id": "PROPIO/ejercicio_1",
+  "estilo_pedido": "libre",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "PROPIO/ejercicio_2",
+  "estilo_pedido": "libre",
+  "segundos": 19.0,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "PROPIO/ejercicio_3",
+  "estilo_pedido": "libre",
+  "segundos": 18.2,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 16):\ngoal (1 subgoal):\n1. potencia (Suc 0) n =\nSuc 0\nAt command \"by\" (línea 16)"
+ },
+ {
+  "id": "PROPIO/ejercicio_4",
+  "estilo_pedido": "libre",
+  "segundos": 19.0,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 25):\ngoal (1 subgoal):\n1. potencia x (m + n) =\npotencia x m *\npotencia x\nn\nAt command \"by\" (línea 25)"
+ },
+ {
+  "id": "PROPIO/ejercicio_5",
+  "estilo_pedido": "libre",
+  "segundos": 19.7,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 34):\ngoal (1 subgoal):\n1. potencia (x * y) n =\npotencia x n *\npotencia y\nn\nAt command \"by\" (línea 34)"
+ }
+]

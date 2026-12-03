@@ -1,0 +1,32 @@
+{
+ "PROPIO/ejercicio_1": {
+  "resultado": "rechazada",
+  "verificada": false,
+  "intentos": 5,
+  "intento_final": 5
+ },
+ "PROPIO/ejercicio_2": {
+  "resultado": "aceptada",
+  "verificada": true,
+  "intentos": 1,
+  "intento_final": 1
+ },
+ "PROPIO/ejercicio_3": {
+  "resultado": "rechazada",
+  "verificada": false,
+  "intentos": 5,
+  "intento_final": 5
+ },
+ "PROPIO/ejercicio_4": {
+  "resultado": "rechazada",
+  "verificada": false,
+  "intentos": 5,
+  "intento_final": 5
+ },
+ "PROPIO/ejercicio_5": {
+  "resultado": "aceptada",
+  "verificada": true,
+  "intentos": 1,
+  "intento_final": 1
+ }
+}

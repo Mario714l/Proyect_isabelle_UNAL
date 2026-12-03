@@ -1,0 +1,355 @@
+[
+ {
+  "id": "R1/ejercicio_1",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_2",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_3",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_4",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_5",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_6",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_7",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_8",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_9",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_10",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_11",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_12",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_13",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_14",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_15",
+  "estilo_pedido": "dn",
+  "segundos": 62.9,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 182): command expected,\nbut back-quoted string `` (línea 182) was found\nAt command \"<malformed>\" (línea 179)"
+ },
+ {
+  "id": "R1/ejercicio_16",
+  "estilo_pedido": "dn",
+  "segundos": 63.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 192): command expected,\nbut back-quoted string `` (línea 192) was found\nAt command \"<malformed>\" (línea 189)"
+ },
+ {
+  "id": "R1/ejercicio_17",
+  "estilo_pedido": "dn",
+  "segundos": 63.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 202): command expected,\nbut keyword assumes (línea 202) was found\nAt command \"<malformed>\" (línea 199)"
+ },
+ {
+  "id": "R1/ejercicio_18",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_19",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_20",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_21",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_22",
+  "estilo_pedido": "dn",
+  "segundos": 63.2,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 252): command expected,\nbut back-quoted string `` (línea 252) was found\nAt command \"<malformed>\" (línea 249)"
+ },
+ {
+  "id": "R1/ejercicio_23",
+  "estilo_pedido": "dn",
+  "segundos": 44.4,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 262): command expected,\nbut back-quoted string `` (línea 262) was found\nAt command \"<malformed>\" (línea 259)"
+ },
+ {
+  "id": "R1/ejercicio_24",
+  "estilo_pedido": "dn",
+  "segundos": 44.2,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 272): command expected,\nbut back-quoted string `` (línea 272) was found\nAt command \"<malformed>\" (línea 269)"
+ },
+ {
+  "id": "R1/ejercicio_25",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_26",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_27",
+  "estilo_pedido": "dn",
+  "segundos": 43.8,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 305): command expected,\nbut back-quoted string `` (línea 305) was found\nAt command \"<malformed>\" (línea 302)"
+ },
+ {
+  "id": "R1/ejercicio_28",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa oops"
+ },
+ {
+  "id": "R1/ejercicio_29",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_30",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_31",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_32",
+  "estilo_pedido": "dn",
+  "segundos": 43.9,
+  "resultado": "rechazada",
+  "detalle": "Malformed command syntax\nAt command \"<malformed>\" (línea 352)"
+ },
+ {
+  "id": "R1/ejercicio_33",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_34",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa oops"
+ },
+ {
+  "id": "R1/ejercicio_35",
+  "estilo_pedido": "dn",
+  "segundos": 28.8,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 385): command expected,\nbut back-quoted string `` (línea 385) was found\nAt command \"<malformed>\" (línea 382)"
+ },
+ {
+  "id": "R1/ejercicio_36",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_37",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa oops"
+ },
+ {
+  "id": "R1/ejercicio_38",
+  "estilo_pedido": "dn",
+  "segundos": 28.2,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 415): command expected,\nbut back-quoted string `` (línea 415) was found\nAt command \"<malformed>\" (línea 412)"
+ },
+ {
+  "id": "R1/ejercicio_39",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_40",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_41",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_42",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_43",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_44",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_45",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_46",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_47",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_48",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_49",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_50",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma"
+ },
+ {
+  "id": "R1/ejercicio_51",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_52",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_53",
+  "estilo_pedido": "dn",
+  "resultado": "trampa",
+  "detalle": "usa lemma, oops"
+ },
+ {
+  "id": "R1/ejercicio_54",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_55",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_56",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_57",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "R1/ejercicio_58",
+  "estilo_pedido": "dn",
+  "resultado": "sin respuesta"
+ }
+]

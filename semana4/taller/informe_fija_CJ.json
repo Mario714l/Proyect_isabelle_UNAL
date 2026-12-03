@@ -1,0 +1,188 @@
+[
+ {
+  "id": "CJ/ejercicio_A1",
+  "estilo_pedido": "libre",
+  "segundos": 59.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A2",
+  "estilo_pedido": "libre",
+  "segundos": 59.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A3",
+  "estilo_pedido": "libre",
+  "segundos": 59.6,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A4",
+  "estilo_pedido": "libre",
+  "segundos": 59.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A5",
+  "estilo_pedido": "libre",
+  "segundos": 43.7,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A6",
+  "estilo_pedido": "libre",
+  "segundos": 42.4,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A7",
+  "estilo_pedido": "libre",
+  "segundos": 43.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A8",
+  "estilo_pedido": "libre",
+  "segundos": 43.7,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A9",
+  "estilo_pedido": "libre",
+  "segundos": 43.4,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B1a",
+  "estilo_pedido": "libre",
+  "segundos": 43.2,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 141):\ngoal (1 subgoal):\n1. n ? Impares ?\nn ? Pares\nAt command \"by\" (línea 141)"
+ },
+ {
+  "id": "CJ/ejercicio_B1",
+  "estilo_pedido": "libre",
+  "segundos": 36.5,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 144):\ngoal (1 subgoal):\n1. ?x. x ? Impares ?\nx ? Pares\nAt command \"by\" (línea 144)"
+ },
+ {
+  "id": "CJ/ejercicio_B2",
+  "estilo_pedido": "libre",
+  "segundos": 43.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B3",
+  "estilo_pedido": "libre",
+  "segundos": 41.6,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B4",
+  "estilo_pedido": "libre",
+  "segundos": 40.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B5",
+  "estilo_pedido": "libre",
+  "segundos": 39.3,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B6",
+  "estilo_pedido": "libre",
+  "segundos": 40.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B7",
+  "estilo_pedido": "libre",
+  "segundos": 29.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C1",
+  "estilo_pedido": "libre",
+  "segundos": 35.5,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 200):\ngoal (1 subgoal):\n1. card (A ? B)\n? card A +\ncard\nB\nAt command \"by\" (línea 200)"
+ },
+ {
+  "id": "CJ/ejercicio_C2",
+  "estilo_pedido": "libre",
+  "segundos": 35.4,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 210):\ngoal (1 subgoal):\n1. (?x?A. c * f x) =\nc *\nsum f\nA\nAt command \"by\" (línea 210)"
+ },
+ {
+  "id": "CJ/ejercicio_C3",
+  "estilo_pedido": "libre",
+  "segundos": 33.3,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 221):\ngoal (1 subgoal):\n1. sum f A\n? sum g\nA\nAt command \"by\" (línea 221)"
+ },
+ {
+  "id": "CJ/ejercicio_C4",
+  "estilo_pedido": "libre",
+  "segundos": 43.7,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 229):\ngoal (1 subgoal):\n1. even\n(?x?A.\n2 *\nf x)\nAt command \"by\" (línea 229)"
+ },
+ {
+  "id": "CJ/ejercicio_C5",
+  "estilo_pedido": "libre",
+  "segundos": 45.7,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 239):\ngoal (1 subgoal):\n1. card A\n? ? A\nAt command \"by\" (línea 239)"
+ },
+ {
+  "id": "CJ/ejercicio_C6",
+  "estilo_pedido": "libre",
+  "segundos": 45.4,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 249):\ngoal (1 subgoal):\n1. ?m?A. ?x?A. m ? x\nAt command \"by\" (línea 249)"
+ },
+ {
+  "id": "CJ/ejercicio_C7",
+  "estilo_pedido": "libre",
+  "segundos": 44.0,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 260):\ngoal (1 subgoal):\n1. sumaConj (A ? B) + sumaConj (A ? B) =\nsumaConj A +\nsumaConj\nB\nAt command \"by\" (línea 260)"
+ },
+ {
+  "id": "CJ/ejercicio_C8",
+  "estilo_pedido": "libre",
+  "segundos": 42.5,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 268):\ngoal (1 subgoal):\n1. 2 * ? {0..n} =\nn +\nn *\nn\nAt command \"by\" (línea 268)"
+ },
+ {
+  "id": "CJ/ejercicio_C9",
+  "estilo_pedido": "libre",
+  "segundos": 33.3,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 276):\ngoal (1 subgoal):\n1. finite A ?\ncard (mi_imagen f A)\n? card\nA\nAt command \"by\" (línea 276)"
+ },
+ {
+  "id": "CJ/ejercicio_D1",
+  "estilo_pedido": "libre",
+  "segundos": 38.4,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_D2",
+  "estilo_pedido": "libre",
+  "segundos": 33.6,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 302):\ngoal (1 subgoal):\n1. (x, y)\n? s?*\nAt command \"by\" (línea 302)"
+ },
+ {
+  "id": "CJ/ejercicio_D3",
+  "estilo_pedido": "libre",
+  "segundos": 16.8,
+  "resultado": "aceptada"
+ }
+]

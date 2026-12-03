@@ -2,9 +2,3 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
-registros/
-respuestas*.json
-!Recursos/ejemplo_respuestas.json
-informe*.json
-indice.json
-veredictos*.json

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "PROPIO/ejercicio_1",
+  "estilo_pedido": "libre",
+  "segundos": 23.7,
+  "resultado": "rechazada",
+  "detalle": "Undefined fact: \"ejemplo_9b\" (línea 10)\nAt command \"using\" (línea 10)"
+ },
+ {
+  "id": "PROPIO/ejercicio_2",
+  "estilo_pedido": "libre",
+  "segundos": 22.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "PROPIO/ejercicio_3",
+  "estilo_pedido": "libre",
+  "segundos": 22.9,
+  "resultado": "rechazada",
+  "detalle": "Failed to finish proof (línea 16):\ngoal (1 subgoal):\n1. potencia (Suc 0) n =\nSuc 0\nAt command \"by\" (línea 16)"
+ },
+ {
+  "id": "PROPIO/ejercicio_4",
+  "estilo_pedido": "libre",
+  "segundos": 23.6,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 27): command expected,\nbut identifier intro (línea 27) was found\nAt command \"<malformed>\" (línea 26)"
+ },
+ {
+  "id": "PROPIO/ejercicio_5",
+  "estilo_pedido": "libre",
+  "segundos": 19.2,
+  "resultado": "aceptada"
+ }
+]

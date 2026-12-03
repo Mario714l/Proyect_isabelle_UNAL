@@ -71,7 +71,7 @@ class Resultado:
 
 def _getenv(variable: str) -> str:
     salida = subprocess.run([ISABELLE, "getenv", "-b", variable],
-                            capture_output=True, text=True, check=True)
+                            capture_output=True, text=True, errors="replace", check=True)
     return salida.stdout.strip()
 
 
@@ -174,7 +174,7 @@ def verificar(teoria: str, tiempo_max: int = 120, convertir_simbolos: bool = Tru
                     f'  theories\n    {nombre}\n')
         try:
             proceso = subprocess.run([ISABELLE, "build", "-d", directorio, sesion],
-                                     capture_output=True, text=True,
+                                     capture_output=True, text=True, errors="replace",
                                      timeout=tiempo_max + 60)
         except subprocess.TimeoutExpired:
             return Resultado(False, ["Tiempo agotado"], time.time() - inicio, agotado=True)

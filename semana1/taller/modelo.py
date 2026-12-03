@@ -1,4 +1,4 @@
-# modelo.py  ---  hablar con un modelo de lenguaje (solo biblioteca estandar)
+﻿# modelo.py  ---  hablar con un modelo de lenguaje (solo biblioteca estandar)
 import json, os, urllib.request
 
 CONFIG = {
@@ -9,7 +9,7 @@ CONFIG = {
 }
 
 URLS = {
-    "ollama":     "http://localhost:11434/v1/chat/completions",
+    "ollama":      "http://localhost:11434/v1/chat/completions",
     "openrouter": "https://openrouter.ai/api/v1/chat/completions",
 }
 
@@ -17,7 +17,7 @@ URLS = {
 def preguntar(mensajes, cfg=CONFIG):
     """Entra una lista de mensajes; sale el texto de la respuesta."""
     cabeceras = {"Content-Type": "application/json"}
-    if cfg["proveedor"] == "openrouter":                       # solo aqui hay llave
+    if cfg["proveedor"] == "openrouter":                        # solo aqui hay llave
         cabeceras["Authorization"] = "Bearer " + os.environ["OPENROUTER_API_KEY"]
 
     cuerpo = json.dumps({"model": cfg["modelo"],
@@ -26,5 +26,9 @@ def preguntar(mensajes, cfg=CONFIG):
                          "max_tokens": cfg.get("max_tokens", 800)}).encode("utf-8")
 
     req = urllib.request.Request(URLS[cfg["proveedor"]], data=cuerpo, headers=cabeceras)
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"\n[Aviso: sin respuesta por tiempo o error ({e})]")
+        return ""

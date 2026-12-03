@@ -1,0 +1,7 @@
+{
+ "PROPIO/ejercicio_1": "using ejemplo_9b\n  by (rule subst)",
+ "PROPIO/ejercicio_2": "by auto",
+ "PROPIO/ejercicio_3": "by simp",
+ "PROPIO/ejercicio_4": "by (induction m)\n  fix m :: \"nat\"\n  intro n\n  apply imp_of_conj\n  apply potenza_rec\n  apply potenza_rec\n  apply imp_of_conj\n  apply potenza_rec\n  apply potenza_rec\n  apply imp_of_conj\n  apply potenza_rec\n  apply potenza_rec\n  apply imp_of_conj\nqed",
+ "PROPIO/ejercicio_5": "proof (induction n)\n  case 0\n  then show ?case by simp\nnext\n  case (Suc n)\n  then show ?case by simp\nqed"
+}

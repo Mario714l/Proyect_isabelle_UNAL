@@ -1,0 +1,202 @@
+[
+ {
+  "id": "CJ/ejercicio_A1",
+  "estilo_pedido": "libre",
+  "segundos": 34.5,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"qed\" (línea 81)\nAt command \"qed\" (línea 81)\nOuter syntax error (línea 71): command expected,\nbut identifier assert (línea 71) was found\nAt command \"<malformed>\" (línea 63)"
+ },
+ {
+  "id": "CJ/ejercicio_A2",
+  "estilo_pedido": "libre",
+  "segundos": 31.1,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"state\" mode\nAt command \"apply\" (línea 71)"
+ },
+ {
+  "id": "CJ/ejercicio_A3",
+  "estilo_pedido": "libre",
+  "segundos": 34.0,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"by\" (línea 85)\nAt command \"by\" (línea 85)\nOuter syntax error (línea 79): command expected,\nbut identifier intros (línea 79) was found\nAt command \"<malformed>\" (línea 78)"
+ },
+ {
+  "id": "CJ/ejercicio_A4",
+  "estilo_pedido": "libre",
+  "segundos": 34.8,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"apply\" (línea 91)\nAt command \"apply\" (línea 91)\nOuter syntax error (línea 86): command expected,\nbut keyword [ (línea 86) was found\nAt command \"<malformed>\" (línea 85)"
+ },
+ {
+  "id": "CJ/ejercicio_A5",
+  "estilo_pedido": "libre",
+  "segundos": 33.4,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 94)\nat \"\"\nFailed to parse prop\nAt command \"consider\" (línea 94)"
+ },
+ {
+  "id": "CJ/ejercicio_A6",
+  "estilo_pedido": "libre",
+  "segundos": 37.9,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"qed\" (línea 125)\nAt command \"qed\" (línea 125)\nIllegal application of proof command in \"state\" mode\nAt command \".\" (línea 100)"
+ },
+ {
+  "id": "CJ/ejercicio_A7",
+  "estilo_pedido": "libre",
+  "segundos": 37.7,
+  "resultado": "rechazada",
+  "detalle": "Undefined method: \"IntD2\" (línea 114)\nAt command \"apply\" (línea 114)"
+ },
+ {
+  "id": "CJ/ejercicio_A8",
+  "estilo_pedido": "libre",
+  "segundos": 36.2,
+  "resultado": "rechazada",
+  "detalle": "Undefined method: \"int_B_C\" (línea 122)\nAt command \"by\" (línea 121)"
+ },
+ {
+  "id": "CJ/ejercicio_A9",
+  "estilo_pedido": "libre",
+  "segundos": 39.1,
+  "resultado": "rechazada",
+  "detalle": "Illegal application of proof command in \"prove\" mode\nAt command \"have\" (línea 129)"
+ },
+ {
+  "id": "CJ/ejercicio_B1a",
+  "estilo_pedido": "libre",
+  "segundos": 36.9,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"assume\" (línea 151)\nAt command \"assume\" (línea 151)\nOuter syntax error (línea 142): command expected,\nbut identifier intros (línea 142) was found\nAt command \"<malformed>\" (línea 141)"
+ },
+ {
+  "id": "CJ/ejercicio_B1",
+  "estilo_pedido": "libre",
+  "segundos": 39.2,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 145): command expected,\nbut identifier unfold (línea 145) was found\nAt command \"<malformed>\" (línea 144)"
+ },
+ {
+  "id": "CJ/ejercicio_B2",
+  "estilo_pedido": "libre",
+  "segundos": 38.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 163): command expected,\nbut identifier Qed (línea 163) was found\nAt command \"<malformed>\" (línea 162)\nUndefined method: \"IntD1\" (línea 150)\nAt command \"apply\" (línea 150)"
+ },
+ {
+  "id": "CJ/ejercicio_B3",
+  "estilo_pedido": "libre",
+  "segundos": 35.2,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"assume\" (línea 180)\nAt command \"assume\" (línea 180)\nOuter syntax error (línea 162): command expected,\nbut identifier intro (línea 162) was found\nAt command \"<malformed>\" (línea 157)"
+ },
+ {
+  "id": "CJ/ejercicio_B4",
+  "estilo_pedido": "libre",
+  "segundos": 35.2,
+  "resultado": "rechazada",
+  "detalle": "Undefined fact: \"einf\" (línea 164)\nAt command \"by\" (línea 164)"
+ },
+ {
+  "id": "CJ/ejercicio_B5",
+  "estilo_pedido": "libre",
+  "segundos": 34.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 173): command expected,\nbut identifier B (línea 173) was found\nAt command \"<malformed>\" (línea 173)\nOuter syntax error (línea 171): name expected,\nbut keyword ( (línea 171) was found\nAt command \"<malformed>\" (línea 171)"
+ },
+ {
+  "id": "CJ/ejercicio_B6",
+  "estilo_pedido": "libre",
+  "segundos": 32.3,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B7",
+  "estilo_pedido": "libre",
+  "segundos": 30.9,
+  "resultado": "rechazada",
+  "detalle": "Inner syntax error (línea 191)\nat \">\"\nFailed to parse prop\nAt command \"assume\" (línea 191)"
+ },
+ {
+  "id": "CJ/ejercicio_C1",
+  "estilo_pedido": "libre",
+  "segundos": 30.5,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method:\ngoal (1 subgoal):\n1. card (A ? B)\n? card A +\ncard\nB\nAt command \"proof\" (línea 200)"
+ },
+ {
+  "id": "CJ/ejercicio_C2",
+  "estilo_pedido": "libre",
+  "segundos": 30.5,
+  "resultado": "rechazada",
+  "detalle": "Type unification failed: No type arity bool :: comm_monoid_add\nType error in application: incompatible operand type\nOperator:  sum :: ('a ? ??'a) ? 'a set ? ??'a\nOperand:   ?x. c * f x = c * sum f A :: 'a ? bool\nAt command \"have\" (línea 212)"
+ },
+ {
+  "id": "CJ/ejercicio_C3",
+  "estilo_pedido": "libre",
+  "segundos": 30.8,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \"consider\" (línea 222)\nAt command \"consider\" (línea 222)\nOuter syntax error (línea 221): keyword \"is\" expected,\nbut symbolic identifier ? (línea 221) was found\nAt command \"<malformed>\" (línea 221)"
+ },
+ {
+  "id": "CJ/ejercicio_C4",
+  "estilo_pedido": "libre",
+  "segundos": 31.6,
+  "resultado": "rechazada",
+  "detalle": "Failed to apply initial proof method (línea 229):\ngoal (1 subgoal):\n1. even\n(?x?A.\n2 *\nf x)\nAt command \"proof\" (línea 229)"
+ },
+ {
+  "id": "CJ/ejercicio_C5",
+  "estilo_pedido": "libre",
+  "segundos": 28.5,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 242): command expected,\nbut identifier contradiction (línea 242) was found\nAt command \"<malformed>\" (línea 241)\nOuter syntax error (línea 240): command expected,\nbut identifier intro (línea 240) was found\nAt command \"<malformed>\" (línea 239)"
+ },
+ {
+  "id": "CJ/ejercicio_C6",
+  "estilo_pedido": "libre",
+  "segundos": 31.6,
+  "resultado": "rechazada",
+  "detalle": "Bad context for command \".\" (línea 251)\nAt command \".\" (línea 251)\nUndefined method: \"existential\" (línea 249)\nAt command \"proof\" (línea 249)"
+ },
+ {
+  "id": "CJ/ejercicio_C7",
+  "estilo_pedido": "libre",
+  "resultado": "sin respuesta"
+ },
+ {
+  "id": "CJ/ejercicio_C8",
+  "estilo_pedido": "libre",
+  "segundos": 32.2,
+  "resultado": "rechazada",
+  "detalle": "Malformed command syntax\nAt command \"<malformed>\" (línea 268)"
+ },
+ {
+  "id": "CJ/ejercicio_C9",
+  "estilo_pedido": "libre",
+  "segundos": 30.3,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 286): command expected,\nbut keyword = (línea 286) was found\nAt command \"<malformed>\" (línea 286)\nOuter syntax error (línea 276): command expected,\nbut keyword , (línea 276) was found\nAt command \"<malformed>\" (línea 276)"
+ },
+ {
+  "id": "CJ/ejercicio_D1",
+  "estilo_pedido": "libre",
+  "segundos": 30.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 314): proposition expected,\nbut keyword ( (línea 314) was found\nAt command \"<malformed>\" (línea 314)\nUnable to figure out induct rule\nAt command \"proof\" (línea 292)"
+ },
+ {
+  "id": "CJ/ejercicio_D2",
+  "estilo_pedido": "libre",
+  "segundos": 31.6,
+  "resultado": "rechazada",
+  "detalle": "Malformed command syntax\nAt command \"<malformed>\"\nOuter syntax error (línea 303): keyword \"=\" expected,\nbut control cartouche ? (línea 303) was found\nAt command \"<malformed>\" (línea 303)"
+ },
+ {
+  "id": "CJ/ejercicio_D3",
+  "estilo_pedido": "libre",
+  "segundos": 31.0,
+  "resultado": "rechazada",
+  "detalle": "Outer syntax error (línea 311): command expected,\nbut natural number 0 (línea 311) was found\nAt command \"<malformed>\" (línea 311)\nOuter syntax error (línea 310): command expected,\nbut natural number 0 (línea 310) was found\nAt command \"<malformed>\" (línea 310)"
+ }
+]

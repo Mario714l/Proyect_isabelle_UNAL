@@ -1,0 +1,32 @@
+[
+ {
+  "id": "PROPIO/ejercicio_1",
+  "estilo": "libre",
+  "enunciado": "lemma ejercicio_1: \"potencia x 0 = 1\"",
+  "contexto": "theory propio_soluciones\n  imports Main\nbegin\n\nfun potencia :: \"nat ⇒ nat ⇒ nat\" where\n  \"potencia x 0 = 1\" |\n  \"potencia x (Suc n) = x * potencia x n\"\n\n"
+ },
+ {
+  "id": "PROPIO/ejercicio_2",
+  "estilo": "libre",
+  "enunciado": "lemma ejercicio_2: \"potencia x 1 = x\"",
+  "contexto": "theory propio_soluciones\n  imports Main\nbegin\n\nfun potencia :: \"nat ⇒ nat ⇒ nat\" where\n  \"potencia x 0 = 1\" |\n  \"potencia x (Suc n) = x * potencia x n\"\n\nlemma ejercicio_1: \"potencia x 0 = 1\"\n  by simp\n\n"
+ },
+ {
+  "id": "PROPIO/ejercicio_3",
+  "estilo": "libre",
+  "enunciado": "lemma ejercicio_3: \"potencia 1 n = 1\"",
+  "contexto": "theory propio_soluciones\n  imports Main\nbegin\n\nfun potencia :: \"nat ⇒ nat ⇒ nat\" where\n  \"potencia x 0 = 1\" |\n  \"potencia x (Suc n) = x * potencia x n\"\n\nlemma ejercicio_1: \"potencia x 0 = 1\"\n  by simp\n\nlemma ejercicio_2: \"potencia x 1 = x\"\n  by simp\n\n"
+ },
+ {
+  "id": "PROPIO/ejercicio_4",
+  "estilo": "libre",
+  "enunciado": "lemma ejercicio_4: \"potencia x (m + n) = potencia x m * potencia x n\"",
+  "contexto": "theory propio_soluciones\n  imports Main\nbegin\n\nfun potencia :: \"nat ⇒ nat ⇒ nat\" where\n  \"potencia x 0 = 1\" |\n  \"potencia x (Suc n) = x * potencia x n\"\n\nlemma ejercicio_1: \"potencia x 0 = 1\"\n  by simp\n\nlemma ejercicio_2: \"potencia x 1 = x\"\n  by simp\n\nlemma ejercicio_3: \"potencia 1 n = 1\"\nproof (induction n)\n  case 0\n  then show ?case by simp\nnext\n  case (Suc n)\n  then show ?case by simp\nqed\n\n"
+ },
+ {
+  "id": "PROPIO/ejercicio_5",
+  "estilo": "libre",
+  "enunciado": "lemma ejercicio_5: \"potencia (x * y) n = potencia x n * potencia y n\"",
+  "contexto": "theory propio_soluciones\n  imports Main\nbegin\n\nfun potencia :: \"nat ⇒ nat ⇒ nat\" where\n  \"potencia x 0 = 1\" |\n  \"potencia x (Suc n) = x * potencia x n\"\n\nlemma ejercicio_1: \"potencia x 0 = 1\"\n  by simp\n\nlemma ejercicio_2: \"potencia x 1 = x\"\n  by simp\n\nlemma ejercicio_3: \"potencia 1 n = 1\"\nproof (induction n)\n  case 0\n  then show ?case by simp\nnext\n  case (Suc n)\n  then show ?case by simp\nqed\n\nlemma ejercicio_4: \"potencia x (m + n) = potencia x m * potencia x n\"\nproof (induction m)\n  case 0\n  then show ?case by simp\nnext\n  case (Suc m)\n  then show ?case by simp\nqed\n\n"
+ }
+]

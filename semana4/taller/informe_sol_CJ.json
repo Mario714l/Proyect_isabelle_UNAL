@@ -1,0 +1,176 @@
+[
+ {
+  "id": "CJ/ejercicio_A1",
+  "estilo_pedido": "libre",
+  "segundos": 26.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A2",
+  "estilo_pedido": "libre",
+  "segundos": 28.8,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A3",
+  "estilo_pedido": "libre",
+  "segundos": 29.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A4",
+  "estilo_pedido": "libre",
+  "segundos": 30.1,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A5",
+  "estilo_pedido": "libre",
+  "segundos": 31.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A6",
+  "estilo_pedido": "libre",
+  "segundos": 30.1,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A7",
+  "estilo_pedido": "libre",
+  "segundos": 29.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A8",
+  "estilo_pedido": "libre",
+  "segundos": 31.3,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_A9",
+  "estilo_pedido": "libre",
+  "segundos": 31.3,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B1a",
+  "estilo_pedido": "libre",
+  "segundos": 31.0,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B1",
+  "estilo_pedido": "libre",
+  "segundos": 32.8,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B2",
+  "estilo_pedido": "libre",
+  "segundos": 31.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B3",
+  "estilo_pedido": "libre",
+  "segundos": 31.8,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B4",
+  "estilo_pedido": "libre",
+  "segundos": 32.0,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B5",
+  "estilo_pedido": "libre",
+  "segundos": 31.1,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B6",
+  "estilo_pedido": "libre",
+  "segundos": 33.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_B7",
+  "estilo_pedido": "libre",
+  "segundos": 32.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C1",
+  "estilo_pedido": "libre",
+  "segundos": 32.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C2",
+  "estilo_pedido": "libre",
+  "segundos": 31.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C3",
+  "estilo_pedido": "libre",
+  "segundos": 32.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C4",
+  "estilo_pedido": "libre",
+  "segundos": 30.0,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C5",
+  "estilo_pedido": "libre",
+  "segundos": 34.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C6",
+  "estilo_pedido": "libre",
+  "segundos": 34.9,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C7",
+  "estilo_pedido": "libre",
+  "segundos": 33.5,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C8",
+  "estilo_pedido": "libre",
+  "segundos": 34.2,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_C9",
+  "estilo_pedido": "libre",
+  "segundos": 34.6,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_D1",
+  "estilo_pedido": "libre",
+  "segundos": 34.7,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_D2",
+  "estilo_pedido": "libre",
+  "segundos": 32.6,
+  "resultado": "aceptada"
+ },
+ {
+  "id": "CJ/ejercicio_D3",
+  "estilo_pedido": "libre",
+  "segundos": 14.3,
+  "resultado": "aceptada"
+ }
+]

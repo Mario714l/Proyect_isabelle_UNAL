@@ -1,0 +1,7 @@
+{
+ "PROPIO/ejercicio_1": "apply auto\n  using refl",
+ "PROPIO/ejercicio_2": "by auto",
+ "PROPIO/ejercicio_3": "by simp",
+ "PROPIO/ejercicio_4": "by auto",
+ "PROPIO/ejercicio_5": "proof (induction n)\n  case 0\n  then show ?case by simp\nnext\n  case (Suc n)\n  then show ?case by simp\nqed"
+}
